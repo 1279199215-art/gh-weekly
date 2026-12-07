@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>GitHub 周榜速报 · 2026-W50</title>
+<style>
+:root{
+  --bg:#f4f6f8; --card:#ffffff; --ink:#1a1d21; --ink2:#57606a; --ink3:#8b949e;
+  --line:#e3e7eb; --red:#d92b2b; --red-soft:#fdecec; --blue:#2563eb; --blue-soft:#eaf1fe;
+  --amber:#c77800; --amber-soft:#fdf3e2; --green:#1a7f4b; --green-soft:#e8f6ee;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  line-height:1.72; font-size:15px; -webkit-font-smoothing:antialiased;
+  padding:0 0 56px;
+}
+.wrap{max-width:780px;margin:0 auto;padding:0 16px}
+
+/* header */
+.hero{background:var(--card);border-bottom:1px solid var(--line);padding:30px 0 26px;margin-bottom:22px}
+.hero .kicker{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;
+  letter-spacing:.14em;color:var(--red);background:var(--red-soft);padding:5px 12px;border-radius:999px}
+.hero h1{font-size:29px;line-height:1.3;margin:16px 0 8px;letter-spacing:-.01em}
+.hero .sub{color:var(--ink2);font-size:14px}
+.hero .period{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.hero .period span{font-size:12.5px;color:var(--ink2);background:var(--bg);
+  border:1px solid var(--line);padding:4px 11px;border-radius:7px}
+
+/* section */
+section{margin-bottom:26px}
+h2{font-size:19px;display:flex;align-items:center;gap:10px;margin-bottom:4px}
+h2 .dot,.bh .dot{width:9px;height:9px;border-radius:3px;flex:none}
+h2 .cnt{margin-left:auto;font-size:12px;font-weight:500;color:var(--ink3)}
+.sec-hint{color:var(--ink2);font-size:13.5px;margin:6px 0 14px}
+.legend{display:flex;flex-wrap:wrap;gap:7px 15px;margin:11px 0 16px;font-size:11.5px;
+  color:var(--ink2);background:var(--card);border:1px solid var(--line);
+  border-radius:10px;padding:10px 14px}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.legend .basis{margin-left:0}
+
+/* overview */
+.ov{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+.ov h3{font-size:17px;margin-bottom:12px}
+.ov ul{list-style:none;display:flex;flex-direction:column;gap:11px}
+.ov li{position:relative;padding-left:20px;font-size:14.3px;color:#333a42}
+.ov li::before{content:"";position:absolute;left:4px;top:10px;width:6px;height:6px;
+  border-radius:2px;background:var(--red);opacity:.75}
+
+/* board */
+.board{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.row{display:flex;align-items:center;gap:12px;padding:11px 16px;border-top:1px solid var(--line);
+  text-decoration:none;color:inherit}
+.row:first-child{border-top:none}
+.rk{flex:none;width:25px;height:25px;border-radius:7px;display:grid;place-items:center;
+  font-size:12.5px;font-weight:700;background:var(--bg);color:var(--ink2)}
+.rk.top{background:linear-gradient(135deg,#e03131,#b31f1f);color:#fff}
+.rk.t2{background:var(--blue);color:#fff}
+.nm{flex:1;min-width:0}
+.nm b{display:block;font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;
+  text-overflow:ellipsis;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.nm i{font-style:normal;font-size:12px;color:var(--ink2);display:block;white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis}
+.bh{font-size:15px;font-weight:700;display:flex;align-items:center;gap:9px;margin:24px 0 4px}
+.bh .cnt{font-size:12px;font-weight:500;color:var(--ink3);margin-left:auto}
+.bh:first-of-type{margin-top:6px}
+.cell{flex:none;text-align:right;min-width:74px}
+.cell em{display:block;font-style:normal;font-size:14.5px;font-weight:700;color:var(--red)}
+.cell u{text-decoration:none;font-size:11px;color:var(--ink3)}
+.tagbar{flex:none;width:56px;text-align:right}
+.hit{display:inline-block;font-size:10px;font-weight:700;padding:2px 6px;border-radius:5px;
+  background:var(--amber-soft);color:var(--amber);letter-spacing:.02em}
+
+/* project card */
+.pcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;
+  margin-bottom:14px}
+.pcard .ph{display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap;margin-bottom:13px}
+.pcard .phl{flex:1;min-width:190px}
+.pcard .repo{font-size:14px;font-weight:600;color:var(--ink2);text-decoration:none;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;word-break:break-all}
+.pcard .repo:hover{color:var(--blue)}
+.cnname{font-size:19px;font-weight:700;letter-spacing:-.01em;margin-top:4px;line-height:1.45}
+.cnname::before{content:"";display:inline-block;width:4px;height:16px;background:var(--red);
+  border-radius:2px;margin-right:9px;vertical-align:-2px}
+.badges{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.bdg{font-size:10.5px;font-weight:700;padding:3px 8px;border-radius:6px;white-space:nowrap}
+.bdg.red{background:var(--red-soft);color:var(--red)}
+.bdg.amber{background:var(--amber-soft);color:var(--amber)}
+.bdg.blue{background:var(--blue-soft);color:var(--blue)}
+.bdg.grey{background:var(--bg);color:var(--ink2);border:1px solid var(--line)}
+
+.nums{display:flex;flex-wrap:wrap;gap:0;border:1px solid var(--line);border-radius:10px;
+  overflow:hidden;margin:12px 0 14px}
+.nums div{flex:1;min-width:88px;padding:8px 12px;border-left:1px solid var(--line)}
+.nums div:first-child{border-left:none}
+.nums .k{font-size:11px;color:var(--ink3);display:block}
+.nums .v{font-size:15px;font-weight:700}
+.nums .v.r{color:var(--red)}
+
+.fields{display:flex;flex-direction:column;gap:9px}
+.f{display:flex;gap:9px;font-size:14.2px}
+.f .lab{flex:none;width:72px;font-size:12px;font-weight:700;color:var(--ink2);
+  padding-top:2px;text-align:right}
+.f .val{flex:1;color:#333a42}
+.f .val.ai{color:var(--ink2);font-size:13.6px}
+
+.you{margin-top:11px;border-radius:10px;padding:11px 14px;font-size:13.8px;
+  border-left:3px solid var(--line);background:var(--bg)}
+.you.hi{border-left-color:var(--red);background:var(--red-soft)}
+.you.mid{border-left-color:var(--blue);background:var(--blue-soft)}
+.you.lo{border-left-color:var(--ink3);background:var(--bg)}
+.you b{font-size:12px;display:block;margin-bottom:3px;letter-spacing:.02em}
+
+.rate{display:flex;align-items:center;gap:9px;margin:14px 0 0;padding-top:13px;
+  border-top:1px dashed var(--line);flex-wrap:wrap}
+.stars{font-size:16px;letter-spacing:2px;color:#e0a52e}
+.stars .off{color:#d6dbe0}
+.rate .txt{font-size:12.5px;color:var(--ink2);flex:1;min-width:180px}
+.ratio-badge{font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;
+  background:var(--red-soft);color:var(--red)}
+
+.cons{margin-top:14px}
+.cons .t{font-size:12px;font-weight:700;color:var(--ink2);margin-bottom:7px;letter-spacing:.02em}
+.cons ol{list-style:none;counter-reset:c;display:flex;flex-direction:column;gap:7px}
+.cons li{counter-increment:c;position:relative;padding-left:24px;font-size:13.6px;color:#3b424a}
+.cons li::before{content:counter(c);position:absolute;left:0;top:2px;width:16px;height:16px;
+  border-radius:5px;background:var(--bg);border:1px solid var(--line);color:var(--ink3);
+  font-size:10px;font-weight:700;display:grid;place-items:center}
+.basis{display:inline-block;font-size:10px;font-weight:700;padding:1px 6px;border-radius:4px;
+  background:var(--bg);border:1px solid var(--line);color:var(--ink3);margin-left:7px;
+  vertical-align:1px;white-space:nowrap}
+.basis.doc{background:var(--green-soft);border-color:#bfe3cf;color:var(--green)}
+.basis.part{background:var(--blue-soft);border-color:#c6d8fb;color:var(--blue)}
+.basis.warn{background:var(--amber-soft);border-color:#f0dcb4;color:var(--amber)}
+.cons .q{display:block;margin:3px 0 1px;font-size:11.5px;line-height:1.5;color:var(--ink3);
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;word-break:break-word}
+.cons .q b{color:var(--ink2);font-weight:600}
+
+footer{margin-top:30px;padding:18px 20px;background:var(--card);border:1px solid var(--line);
+  border-radius:14px;color:var(--ink2);font-size:12.5px}
+footer .l{display:flex;gap:8px;margin-bottom:7px;flex-wrap:wrap}
+footer .l b{color:var(--ink)} footer .l span{color:var(--ink3)}
+footer p{margin-top:8px;line-height:1.65}
+@media(max-width:520px){
+  .hero h1{font-size:23px}
+  .nums div{min-width:50%}
+  .f .lab{width:100%;text-align:left;padding-top:0}
+  .f{flex-direction:column;gap:1px}
+}
+</style>
+</head>
+<body>
+<div class="hero">
+  <div class="wrap">
+    <span class="kicker">GITHUB WEEKLY · 2026-W50</span>
+    <h1>GitHub 周榜速报</h1>
+    <div class="sub">逐项目详解 · 中文名速查 · 双榜速览附于文末</div>
+    <div class="period">
+      <span>周期 2026-12-07 ~ 2026-12-13</span>
+      <span>数据源 github.com/trending?since=weekly</span>
+      <span>抓取 15 个仓库</span>
+      <span>生成于 2026-12-07 08:10</span>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <section>
+    <div class="ov">
+      <h3>AI工具生态持续扩张</h3>
+      <ul><li>AI代理工具持续领跑榜单，stablyai/orca以9.52%的周增速和15240颗星增长，显示出AI自动化工具的强劲需求，但高达11298条未关闭Issue也反映出这类项目普遍存在维护压力。</li><li>安全测试工具elementalsouls/Claude-BugHunter以22.24%的周增速位居增速榜前列，90.7%的Issue关闭率远高于AI类项目平均水平，表明安全工具在快速迭代的同时保持了较高的代码质量。</li><li>跨平台工具成为新宠，kunkundi/crossdesk以23.4%的周增速跻身热门，但其未声明许可证的问题暴露了轻量级工具在合规性上的普遍短板，提醒用户在使用开源工具时需注意法律风险。</li><li>对于工业软件实施工程师，可关注AI视频剪辑工具(zhouxiaoka/autoclip)和生成式UI框架(thesysdev/openui)，它们可能在数据可视化和用户界面设计方面提供新思路；而数学形式化库(anthropics/formal-math)则可暂时忽略，与日常工作关联度较低。</li></ul>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="dot" style="background:#c77800"></span>项目详解<span class="cnt">12 个项目（两榜已去重）</span></h2>
+    <div class="sec-hint">两个榜单合并去重后共 12 个项目，按热度排序。标题下方的中文名是按项目作用取的，方便快速定位。推荐指数为 AI 综合评估，非真实用户评分；卡片顶部四项数字均为榜单页可直接验证的硬数据。</div>
+    <div class="legend">
+      <span><i class="basis doc">README 依据 ✓</i>已在 README 原文逐字核对，下面附原文</span>
+      <span><i class="basis doc">实测指标</i>来自 GitHub API 的硬数据</span>
+      <span><i class="basis part">原文有支撑</i>跨段概括，关键表述原文可查</span>
+      <span><i class="basis">通用判断</i>AI 明示无具体依据</span>
+      <span><i class="basis warn">依据待核</i>原文里查不到，谨慎采信</span>
+    </div>
+    
+<div class="pcard">
+  <div class="ph">
+    <div class="phl">
+      <a class="repo" href="https://github.com/stablyai/orca" target="_blank" rel="noopener">stablyai/orca</a>
+      <div class="cnname">AI代理平台</div>
+    </div>
+    <span class="badges"><span class="bdg amber">双榜命中</span><span class="bdg red">星榜 No.1</span><span class="bdg blue">飙升榜 No.7</span><span class="bdg grey">TypeScript</span></span>
+  </div>
+  <div class="nums">
+    <div><span class="k">总 star</span><span class="v">160,150</span></div>
+    <div><span class="k">本周新增</span><span class="v r">+15,240</span></div>
+    <div><span class="k">周增速</span><span class="v r">9.5%</span></div>
+    <div><span class="k">fork / star</span><span class="v">6.4%</span></div>
+    <div><span class="k">许可证</span><span class="v">MIT</span></div>
+    <div><span class="k">最近提交</span><span class="v">今天</span></div>
+    <div><span class="k">Issue 关闭率</span><span class="v">60.2%</span></div>
+    <div><span class="k">未关闭 Issue</span><span class="v">11298</span></div>
+  </div>
+  <div class="fields">
+    <div class="f"><span class="lab">它是什么</span><span class="val">一个允许使用自有订阅运行AI机器人的多平台工具，支持桌面、移动和远程运行。</span></div>
+    <div class="f"><span class="lab">有什么用</span><span class="val">简化AI代理管理，实现任务自动化，提供统一的界面控制多种AI服务，提高开发效率。</span></div>
+  </div>
+  <div class="you mid">
+    <b>对你的意义 · 低相关</b>
+    作为工业软件实施工程师，您可能会发现Orca的自动化功能对数据处理和脚本编写有帮助，但它主要面向软件开发场景，与您的三维可视化、电力设计和GIS专业领域直接关联有限。
+  </div>
+  <div class="rate">
+    <span class="stars">★★★★<span class="off">★</span></span>
+    <span class="txt">功能完整且活跃度高，但Issue处理效率和项目长期稳定性有待提高。</span>
+  </div>
+  <div class="cons">
+    <div class="t">缺点与坑</div>
+    <ol><li>未关闭Issue数量高达11298条，表明存在大量待解决问题。 <span class="basis doc" title="来自 GitHub API 实测的硬指标">实测指标</span><span class="q"><b>实测值</b> 实测指标　（不在 README 中，来自 GitHub API）</span></li><li>Issue关闭率仅为60.2%，问题处理效率一般。 <span class="basis doc" title="来自 GitHub API 实测的硬指标">实测指标</span><span class="q"><b>实测值</b> 实测指标　（不在 README 中，来自 GitHub API）</span></li><li>需要用户自有Claude Code或Codex订阅，增加使用成本。 <span class="basis warn" title="声称来自 README，但未能在原文中逐字定位，请自行判断">依据待核</span><span class="q"><b>声称依据</b> Orca lets you run a fleet of bots with your own subscription（未能在 README 原文中定位）</span></li><li>项目功能复杂，可能需要较高的技术理解才能充分利用。 <span class="basis">通用判断</span></li><li>项目创建于2026年3月，虽然活跃但长期稳定性有待观察。 <span class="basis doc" title="来自 GitHub API 实测的硬指标">实测指标</span><span class="q"><b>实测值</b> 实测指标　（不在 README 中，来自 GitHub API）</span></li></ol>
+  </div>
+</div>
+<div class="pcard">
+  <div class="ph">
+    <div class="phl">
+      <a class="repo" href="https://github.com/elementalsouls/Claude-BugHunter" target="_blank" rel="noopener">elementalsouls/Claude-BugHunter</a>
+      <div class="cnname">漏洞狩猎技能包</div>
+    </div>
+    <span class="badges"><span class="bdg amber">双榜命中</span><span class="bdg red">星榜 No.2</span><span class="bdg blue">飙升榜 No.3</span><span class="bdg grey">Python</span></span>
+  </div>
+  <div class="nums">
+    <div><span class="k">总 star</span><span class="v">35,894</span></div>
+    <div><span class="k">本周新增</span><span class="v r">+7,983</span></div>
+    <div><span class="k">周增速</span><span class="v r">22.2%</span></div>
+    <div><span class="k">fork / star</span><span class="v">9.9%</span></div>
+    <div><span class="k">许可证</span><span class="v">MIT</span></div>
+    <div><span class="k">最近提交</span><span class="v">今天</span></div>
+    <div><span class="k">Issue 关闭率</span><span class="v">90.7%</span></div>
+    <div><span class="k">未关闭 Issue</span><span class="v">8</span></div>
+  </div>
+  <div class="fields">
+    <div class="f"><span class="lab">它是什么</span><span class="val">Claude Code安全测试技能集，包含85个技能和16个命令</span></div>
+    <div class="f"><span class="lab">有什么用</span><span class="val">提升漏洞检测效率，提供标准化报告模板，简化红队操作流程</span></div>
+  </div>
+  <div class="you lo">
+    <b>对你的意义 · 无关</b>
+    该专注于网络安全漏洞检测，与读者的工业软件实施、三维可视化、IoT数据对接等工作领域无直接关联。除非读者未来需要网络安全测试功能，否则当前工作场景不适用。
+  </div>
+  <div class="rate">
+    <span class="stars">★★★★<span class="off">★</span></span>
+    <span class="txt">高star数和活跃度加分，但创建时间较短长期稳定性待观察</span>
+  </div>
+  <div class="cons">
+    <div class="t">缺点与坑</div>
+    <ol><li>某些功能需要HackerOne账户才能使用 <span class="basis doc" title="已在 README 原文中逐字核对">README 依据 ✓</span><span class="q"><b>原文</b> leave both blank if you don&#x27;t need that（逐字核对通过）</span></li><li>插件安装方式缺少hunt engagement scaffolder <span class="basis doc" title="已在 README 原文中逐字核对">README 依据 ✓</span><span class="q"><b>原文</b> The `hunt` engagement scaffolder ships with the clone (Option B).（逐字核对通过）</span></li><li>插件安装的技能有命名空间限制 <span class="basis doc" title="已在 README 原文中逐字核对">README 依据 ✓</span><span class="q"><b>原文</b> All 85 skills + 16 commands load namespaced under `claude-bughunter:`（逐字核对通过）</span></li><li>项目依赖特定的Agent框架 <span class="basis part" title="不是逐字引用，但关键表述在 README 中都能找到">原文有支撑</span><span class="q"><b>相关原文</b> Runs on multiple agent harnesses — Claude Code, OpenCode, Codex CLI, Hermes Agent, Google AntiGravity（跨段概括，非逐字引用）</span></li><li>项目创建时间较短，长期稳定性待观察 <span class="basis doc" title="来自 GitHub API 实测的硬指标">实测指标</span><span class="q"><b>实测值</b> 实测指标　（不在 README 中，来自 GitHub API）</span></li></ol>
+  </div>
+</div>
+<div class="pcard">
+  <div class="ph">
+    <div class="phl">
+      <a class="repo" href="https://github.com/VoltAgent/awesome-design-md" target="_blank" rel="noopener">VoltAgent/awesome-design-md</a>
+      <div class="cnname">设计系统库</div>
+    </div>
+    <span class="badges"><span class="bdg red">星榜 No.3</span><span class="bdg grey">Unknown</span></span>
+  </div>
+  <div class="nums">
+    <div><span class="k">总 star</span><span class="v">135,768</span></div>
+    <div><span class="k">本周新增</span><span class="v r">+5,939</span></div>
+    <div><span class="k">周增速</span><span class="v r">4.4%</span></div>
+    <div><span class="k">fork / star</span><span class="v">11.0%</span></div>
+    <div><span class="k">许可证</span><span class="v">MIT</span></div>
+    <div><span class="k">最近提交</span><span class="v">今天</span></div>
+    <div><span class="k">Issue 关闭率</span><span class="v">22.9%</span></div>
+    <div><span class="k">未关闭 Issue</span><span class="v">305</span></div>
+  </div>
+  <div class="fields">
+    <div class="f"><span class="lab">它是什么</span><span class="val">收集流行品牌设计系统的DESIGN.md文件，用于AI生成一致UI</span></div>
+    <div class="f"><span class="lab">有什么用</span><span class="val">提供现成设计规范，减少UI设计重复工作，帮助快速构建符合品牌标准的界面</span></div>
+  </div>
+  <div class="you mid">
+    <b>对你的意义 · 低相关</b>
+    读者主要工作在三维可视化、电力设计和工业IoT领域，不直接涉及UI设计。但若需开发相关软件界面，可从中获取设计灵感，建立统一视觉风格。
+  </div>
+  <div class="rate">
+    <span class="stars">★★★★<span class="off">★</span></span>
+    <span class="txt">高人气与活跃度加分，Issue关闭率低扣分</span>
+  </div>
+  <div class="cons">
+    <div class="t">缺点与坑</div>
+    <ol><li>Issue关闭率低，项目维护可能不够积极 <span class="basis doc" title="来自 GitHub API 实测的硬指标">实测指标</span><span class="q"><b>实测值</b> 实测指标　（不在 README 中，来自 GitHub API）</span></li><li>项目创建时间较新（2026-03-31），长期稳定性未知 <span class="basis warn" title="声称来自 README，但未能在原文中逐字定位，请自行判断">依据待核</span><span class="q"><b>声称依据</b> 创建于：2026-03-31（未能在 README 原文中定位）</span></li><li>主要语言未知，无法确定技术栈 <span class="basis warn" title="声称来自 README，但未能在原文中逐字定位，请自行判断">依据待核</span><span class="q"><b>声称依据</b> 主要语言：Unknown（未能在 README 原文中定位）</span></li><li>项目依赖外部服务getdesign.md，可能存在可用性风险 <span class="basis doc" title="已在 README 原文中逐字核对">README 依据 ✓</span><span class="q"><b>原文</b> You can request a DESIGN.md for specific website（逐字核对通过）</span></li><li>README中缺乏技术实现细节，难以评估技术架构 <span class="basis">通用判断</span></li></ol>
+  </div>
+</div>
+<div class="pcard">
+  <div class="ph">
+    <div class="phl">
+      <a class="repo" href="https://github.com/zhouxiaoka/autoclip" target="_blank" rel="noopener">zhouxiaoka/autoclip</a>
+      <div class="cnname">AI视频剪辑工具</div>
+    </div>
+    <span class="badges"><span class="bdg amber">双榜命中</span><span class="bdg red">星榜 No.7</span><span class="bdg blue">飙升榜 No.4</span><span class="bdg grey">Python</span></span>
+  </div>
+  <div class="nums">
+    <div><span class="k">总 star</span><span class="v">22,637</span></div>
+    <div><span class="k">本周新增</span><span class="v r">+4,162</span></div>
+    <div><span class="k">周增速</span><span class="v r">18.4%</span></div>
+    <div><span class="k">fork / star</span><span class="v">13.8%</span></div>
+    <div><span class="k">许可证</span><span class="v">MIT</span></div>
+    <div><span class="k">最近提交</span><span class="v">今天</span></div>
+    <div><span class="k">Issue 关闭率</span><span class="v">76.4%</span></div>
+    <div><span class="k">未关闭 Issue</span><span class="v">59</span></div>
+  </div>
+  <div class="fields">
+    <div class="f"><span class="lab">它是什么</span><span class="val">开源AI视频剪辑工具，可将长视频自动剪成短视频，生成字幕、封面和发布文案。</span></div>
+    <div class="f"><span class="lab">有什么用</span><span class="val">解决手动剪辑视频耗时问题，自动识别精彩片段、添加字幕和封面，一键适配多平台发布，大幅提升内容创作效率。</span></div>
+  </div>
+  <div class="you mid">
+    <b>对你的意义 · 低相关</b>
+    作为工业软件实施工程师，您的日常工作主要涉及三维可视化、GIS数据处理和工业IoT系统集成。AutoClip作为AI视频剪辑工具，与您的专业领域直接关联度较低，除非您需要制作产品演示视频或培训材料，否则在日常工作中应用价值有限。
+  </div>
+  <div class="rate">
+    <span class="stars">★★★★<span class="off">★</span></span>
+    <span class="txt">加分项：高star数、活跃开发、详细文档；扣分项：Issue关闭率不到80%，创建时间较短(不到1年)。</span>
+  </div>
+  <div class="cons">
+    <div class="t">缺点与坑</div>
+    <ol><li>需要自行提供API密钥或配置离线环境，增加了使用门槛。 <span class="basis doc" title="已在 README 原文中逐字核对">README 依据 ✓</span><span class="q"><b>原文</b> Bring your own API key or run 100% offline with Ollama / LM Studio + Whisper / SenseVoice.（逐字核对通过）</span></li><li>本地处理视频对计算机硬件要求较高，可能影响普通用户使用体验。 <span class="basis doc" title="已在 README 原文中逐字核对">README 依据 ✓</span><span class="q"><b>原文</b> Local-first by design: cutting and rendering run directly on your computer with no upload queues and no monthly fee.（逐字核对通过）</span></li><li>项目创建时间不到一年，长期稳定性和功能完整性有待验证。 <span class="basis doc" title="来自 GitHub API 实测的硬指标">实测指标</span><span class="q"><b>实测值</b> 实测指标　（不在 README 中，来自 GitHub API）</span></li><li>Issue关闭率76.4%，部分问题可能未能得到及时解决。 <span class="basis doc" title="来自 GitHub API 实测的硬指标">实测指标</span><span class="q"><b>实测值</b> 实测指标　（不在 README 中，来自 GitHub API）</span></li><li>依赖多种AI模型和工具，可能存在兼容性和配置复杂性问题。 <span class="basis">通用判断</span></li></ol>
+  </div>
+</div>
+<div class="pcard">
+  <div class="ph">
+    <div class="phl">
+      <a class="repo" href="https://github.com/obra/superpowers" target="_blank" rel="noopener">obra/superpowers</a>
+      <div class="cnname">智能体开发框架</div>
+    </div>
+    <span class="badges"><span class="bdg red">星榜 No.4</span><span class="bdg grey">Shell</span></span>
+  </div>
+  <div class="nums">
+    <div><span class="k">总 star</span><span class="v">333,894</span></div>
+    <div><span class="k">本周新增</span><span class="v r">+5,642</span></div>
+    <div><span class="k">周增速</span><span class="v r">1.7%</span></div>
+    <div><span class="k">fork / star</span><span class="v">9.0%</span></div>
+    <div><span class="k">许可证</span><span class="v">MIT</span></div>
+    <div><span class="k">最近提交</span><span class="v">8 天前</span></div>
+    <div><span class="k">Issue 关闭率</span><span class="v">81.0%</span></div>
+    <div><span class="k">未关闭 Issue</span><span class="v">390</span></div>
+  </div>
+  <div class="fields">
+    <div class="f"><span class="lab">它是什么</span><span class="val">为编程智能体提供的一套完整软件开发方法论，基于可组合的技能和初始指令。</span></div>
+    <div class="f"><span class="lab">有什么用</span><span class="val">规范智能体开发流程，提高代码质量，减少返工，实现自动化软件工程任务。</span></div>
+  </div>
+  <div class="you mid">
+    <b>对你的意义 · 中相关</b>
+    作为工业软件实施工程师，此框架可用于优化自动化脚本开发流程，特别是在处理大量SQL查询和数据清洗时。但主要价值体现在编程智能体上，而非直接应用于三维可视化或传感器数据对接等核心业务场景。
+  </div>
+  <div class="rate">
+    <span class="stars">★★★★<span class="off">★</span></span>
+    <span class="txt">加分项：高star数，多平台支持；扣分项：Issue未关闭率高，企业支持需额外付费。</span>
+  </div>
+  <div class="cons">
+    <div class="t">缺点与坑</div>
+    <ol><li>企业级支持需额外付费，商业服务需联系特定邮箱 <span class="basis doc" title="已在 README 原文中逐字核对">README 依据 ✓</span><span class="q"><b>原文</b> If you&#x27;re using Superpowers in enterprise and could benefit from commercial support, additional tooling, or managed spending, please don&#x27;t hesitate to drop us a line at sales@primeradiant.com.（逐字核对通过）</span></li><li>不同平台需单独安装，不支持一次性跨平台部署 <span class="basis doc" title="已在 README 原文中逐字核对">README 依据 ✓</span><span class="q"><b>原文</b> Installation differs by harness. If you use more than one, install Superpowers separately for each one.（逐字核对通过）</span></li><li>存在大量未关闭的Issue(390条)，可能影响用户体验 <span class="basis doc" title="来自 GitHub API 实测的硬指标">实测指标</span><span class="q"><b>实测值</b> 实测指标　（不在 README 中，来自 GitHub API）</span></li><li>智能体可能长时间自主工作，需要用户监督 <span class="basis doc" title="已在 README 原文中逐字核对">README 依据 ✓</span><span class="q"><b>原文</b> It&#x27;s not uncommon for your agent to work autonomously for a couple hours at a time without deviating from the plan you put together.（逐字核对通过）</span></li><li>生成的实现计划可能质量不高，适合初级工程师 <span class="basis doc" title="已在 README 原文中逐字核对">README 依据 ✓</span><span class="q"><b>原文</b> After you&#x27;ve signed off on the design, your agent puts together an implementation plan that&#x27;s clear enough for an enthusiastic junior engineer with poor taste, no judgement, no project context, and an aversion to testing to follow.（逐字核对通过）</span></li></ol>
+  </div>
+</div>
+<div class="pcard">
+  <div class="ph">
+    <div class="phl">
+      <a class="repo" href="https://github.com/anthropics/formal-math" target="_blank" rel="noopener">anthropics/formal-math</a>
+      <div class="cnname">数学形式化库</div>
+    </div>
+    <span class="badges"><span class="bdg blue">飙升榜 No.1</span><span class="bdg grey">Lean</span></span>
+  </div>
+  <div class="nums">
+    <div><span class="k">总 star</span><span class="v">2,122</span></div>
+    <div><span class="k">本周新增</span><span class="v r">+949</span></div>
+    <div><span class="k">周增速</span><span class="v r">44.7%</span></div>
+    <div><span class="k">fork / star</span><span class="v">12.8%</span></div>
+    <div><span class="k">许可证</span><span class="v">Apache-2.0</span></div>
+    <div><span class="k">最近提交</span><span class="v">4 天前</span></div>
+    <div><span class="k">Issue 关闭率</span><span class="v">10.0%</span></div>
+    <div><span class="k">未关闭 Issue</span><span class="v">39</span></div>
+  </div>
+  <div class="fields">
+    <div class="f"><span class="lab">它是什么</span><span class="val">Anthropic开发的Lean 4数学形式化证明集合，包含多个高级数学定理的形式化验证。</span></div>
+    <div class="f"><span class="lab">有什么用</span><span class="val">为数学研究提供机器可验证的严谨证明，减少证明错误，推动数学形式化发展。</span></div>
+  </div>
+  <div class="you lo">
+    <b>对你的意义 · 无关</b>
+    作为三维平台实施和GIS工程师，此项目与日常工作无关。项目专注于高级数学定理的形式化验证，不涉及三维可视化、点云处理、IoT数据对接或SQL查询等实际应用领域。
+  </div>
+  <div class="rate">
+    <span class="stars">★★★<span class="off">★★</span></span>
+    <span class="txt">加分项：项目活跃度高，有完整CI系统；扣分项：Issue关闭率低，部分项目需手动验证。</span>
+  </div>
+  <div class="cons">
+    <div class="t">缺点与坑</div>
+    <ol><li>每个子项目是独立的Lake项目，有自己的工具链固定版本 <span class="basis doc" title="已在 README 原文中逐字核对">README 依据 ✓</span><span class="q"><b>原文</b> Each subdirectory is a self-contained Lake project with its own toolchain pin（逐字核对通过）</span></li><li>项目固定使用特定版本的Lean和Mathlib，可能导致兼容性问题 <span class="basis doc" title="已在 README 原文中逐字核对">README 依据 ✓</span><span class="q"><b>原文</b> leanprover/lean4:v4.33.0-rc2 / Mathlib `v4.33.0-rc2`（逐字核对通过）</span></li><li>lattices项目尚未提交到Palomar，缺少formalization.yaml <span class="basis doc" title="已在 README 原文中逐字核对">README 依据 ✓</span><span class="q"><b>原文</b> `lattices/` is not submitted to Palomar for now. It has no `formalization.yaml`（逐字核对通过）</span></li><li>Issue关闭率仅10.0%，表明项目维护响应不够及时 <span class="basis doc" title="来自 GitHub API 实测的硬指标">实测指标</span><span class="q"><b>实测值</b> 实测指标　（不在 README 中，来自 GitHub API）</span></li><li>某些项目只能通过手动运行工作流进行验证 <span class="basis part" title="不是逐字引用，但关键表述在 README 中都能找到">原文有支撑</span><span class="q"><b>相关原文</b> A project that sets `MANUAL_ONLY=1` is verified only by a manual run that names it（跨段概括，非逐字引用）</span></li></ol>
+  </div>
+</div>
+<div class="pcard">
+  <div class="ph">
+    <div class="phl">
+      <a class="repo" href="https://github.com/cathrynlavery/diagram-design" target="_blank" rel="noopener">cathrynlavery/diagram-design</a>
+      <div class="cnname">图表设计工具</div>
+    </div>
+    <span class="badges"><span class="bdg amber">双榜命中</span><span class="bdg red">星榜 No.5</span><span class="bdg blue">飙升榜 No.9</span><span class="bdg grey">HTML</span></span>
+  </div>
+  <div class="nums">
+    <div><span class="k">总 star</span><span class="v">79,900</span></div>
+    <div><span class="k">本周新增</span><span class="v r">+4,658</span></div>
+    <div><span class="k">周增速</span><span class="v r">5.8%</span></div>
+    <div><span class="k">fork / star</span><span class="v">7.0%</span></div>
+    <div><span class="k">许可证</span><span class="v">MIT</span></div>
+    <div><span class="k">最近提交</span><span class="v">今天</span></div>
+    <div><span class="k">Issue 关闭率</span><span class="v">85.5%</span></div>
+    <div><span class="k">未关闭 Issue</span><span class="v">47</span></div>
+  </div>
+  <div class="fields">
+    <div class="f"><span class="lab">它是什么</span><span class="val">AI驱动的图表生成器，支持54种图表类型，生成自包含HTML+SVG文件。</span></div>
+    <div class="f"><span class="lab">有什么用</span><span class="val">简化技术图表创建流程，无需专业设计技能即可生成高质量架构图、流程图等专业图表。</span></div>
+  </div>
+  <div class="you mid">
+    <b>对你的意义 · 低相关</b>
+    对于三维平台实施和电力设计工程师来说，此工具主要用于生成技术文档中的架构图，与核心的三维可视化、点云处理、IoT数据对接等工作无直接关联。若需创建系统架构说明文档，可作为辅助工具使用。
+  </div>
+  <div class="rate">
+    <span class="stars">★★★★<span class="off">★</span></span>
+    <span class="txt">功能完整且成熟，但存在使用环境限制和构建复杂度问题。</span>
+  </div>
+  <div class="cons">
+    <div class="t">缺点与坑</div>
+    <ol><li>Claude Desktop的技能上传拒绝超过200个文件的ZIP包 <span class="basis doc" title="已在 README 原文中逐字核对">README 依据 ✓</span><span class="q"><b>原文</b> Claude Desktop&#x27;s skill upload rejects a ZIP with more than 200 files（逐字核对通过）</span></li><li>仅适用于支持Agent Skills的主机环境 <span class="basis doc" title="已在 README 原文中逐字核对">README 依据 ✓</span><span class="q"><b>原文</b> Works with any host that reads Agent Skills（逐字核对通过）</span></li><li>官方构建仅从此仓库获取 <span class="basis doc" title="已在 README 原文中逐字核对">README 依据 ✓</span><span class="q"><b>原文</b> Official builds come only from this repository（逐字核对通过）</span></li><li>插件由作者公司发布，存在商业依赖 <span class="basis doc" title="已在 README 原文中逐字核对">README 依据 ✓</span><span class="q"><b>原文</b> LittleMight, Cathryn Lavery&#x27;s company, publishes the plugin directory listings（逐字核对通过）</span></li><li>Claude Desktop用户需要额外构建步骤 <span class="basis">通用判断</span></li></ol>
+  </div>
+</div>
+<div class="pcard">
+  <div class="ph">
+    <div class="phl">
+      <a class="repo" href="https://github.com/kunkundi/crossdesk" target="_blank" rel="noopener">kunkundi/crossdesk</a>
+      <div class="cnname">跨平台远程桌面</div>
+    </div>
+    <span class="badges"><span class="bdg amber">双榜命中</span><span class="bdg red">星榜 No.10</span><span class="bdg blue">飙升榜 No.2</span><span class="bdg grey">C++</span></span>
+  </div>
+  <div class="nums">
+    <div><span class="k">总 star</span><span class="v">12,059</span></div>
+    <div><span class="k">本周新增</span><span class="v r">+2,822</span></div>
+    <div><span class="k">周增速</span><span class="v r">23.4%</span></div>
+    <div><span class="k">fork / star</span><span class="v">11.1%</span></div>
+    <div><span class="k">许可证</span><span class="v">未声明</span></div>
+    <div><span class="k">最近提交</span><span class="v">今天</span></div>
+    <div><span class="k">Issue 关闭率</span><span class="v">65.3%</span></div>
+    <div><span class="k">未关闭 Issue</span><span class="v">254</span></div>
+  </div>
+  <div class="fields">
+    <div class="f"><span class="lab">它是什么</span><span class="val">一款支持Web客户端访问的轻量级跨平台远程桌面软件</span></div>
+    <div class="f"><span class="lab">有什么用</span><span class="val">提供跨平台远程访问能力，简化多环境管理工作流程，提升远程工作效率</span></div>
+  </div>
+  <div class="you hi">
+    <b>对你的意义 · 高相关</b>
+    作为三维平台实施和电力设计软件技术支持工程师，可通过此工具远程访问三维可视化平台、电力设计软件和GIS系统，实现跨设备的桌面控制和自动化脚本执行，尤其适合需要远程访问多平台工作环境的场景。
+  </div>
+  <div class="rate">
+    <span class="stars">★★★★<span class="off">★</span></span>
+    <span class="txt">加分：star增长迅速，支持多平台；扣分：许可证未声明，Issue关闭率较低</span>
+  </div>
+  <div class="cons">
+    <div class="t">缺点与坑</div>
+    <ol><li>许可证未声明，影响使用和分发决策 <span class="basis doc" title="来自 GitHub API 实测的硬指标">实测指标</span><span class="q"><b>实测值</b> 实测指标　（不在 README 中，来自 GitHub API）</span></li><li>Issue关闭率65.3%，相对较低，可能表示维护不够及时 <span class="basis doc" title="来自 GitHub API 实测的硬指标">实测指标</span><span class="q"><b>实测值</b> 实测指标　（不在 README 中，来自 GitHub API）</span></li><li>HarmonyOS PC and mobile clients are in development <span class="basis doc" title="已在 README 原文中逐字核对">README 依据 ✓</span><span class="q"><b>原文</b> HarmonyOS PC and mobile clients are in development（逐字核对通过）</span></li><li>项目创建于2023年11月，历史较短，稳定性有待验证 <span class="basis">通用判断</span></li><li>README中未提及数据传输安全机制 <span class="basis">通用判断</span></li></ol>
+  </div>
+</div>
+<div class="pcard">
+  <div class="ph">
+    <div class="phl">
+      <a class="repo" href="https://github.com/thesysdev/openui" target="_blank" rel="noopener">thesysdev/openui</a>
+      <div class="cnname">生成式UI框架</div>
+    </div>
+    <span class="badges"><span class="bdg amber">双榜命中</span><span class="bdg red">星榜 No.8</span><span class="bdg blue">飙升榜 No.6</span><span class="bdg grey">TypeScript</span></span>
+  </div>
+  <div class="nums">
+    <div><span class="k">总 star</span><span class="v">19,266</span></div>
+    <div><span class="k">本周新增</span><span class="v r">+3,232</span></div>
+    <div><span class="k">周增速</span><span class="v r">16.8%</span></div>
+    <div><span class="k">fork / star</span><span class="v">7.4%</span></div>
+    <div><span class="k">许可证</span><span class="v">MIT</span></div>
+    <div><span class="k">最近提交</span><span class="v">今天</span></div>
+    <div><span class="k">Issue 关闭率</span><span class="v">60.1%</span></div>
+    <div><span class="k">未关闭 Issue</span><span class="v">233</span></div>
+  </div>
+  <div class="fields">
+    <div class="f"><span class="lab">它是什么</span><span class="val">OpenUI是一个全栈、框架无关的生成式UI框架，使用紧凑的流优先语言构建UI。</span></div>
+    <div class="f"><span class="lab">有什么用</span><span class="val">OpenUI解决了传统UI开发中需要手动编写大量代码的问题，通过AI生成UI组件，大幅提升开发效率，减少重复工作。</span></div>
+  </div>
+  <div class="you mid">
+    <b>对你的意义 · 低相关</b>
+    OpenUI主要用于AI生成UI界面，与您当前的三维可视化、电力设计、GIS和IoT数据对接工作关联度不高。如果您需要开发与这些领域相关的交互式界面，可以考虑使用OpenUI快速构建原型，但实际应用可能需要大量定制。
+  </div>
+  <div class="rate">
+    <span class="stars">★★★★<span class="off">★</span></span>
+    <span class="txt">加分项：star数量高，周增速快，社区活跃；扣分项：创建时间短，Issue关闭率中等。</span>
+  </div>
+  <div class="cons">
+    <div class="t">缺点与坑</div>
+    <ol><li>项目创建时间较短，长期稳定性有待验证。 <span class="basis doc" title="来自 GitHub API 实测的硬指标">实测指标</span><span class="q"><b>实测值</b> 实测指标　（不在 README 中，来自 GitHub API）</span></li><li>Issue关闭率仅为60.1%，问题响应和处理效率一般。 <span class="basis doc" title="来自 GitHub API 实测的硬指标">实测指标</span><span class="q"><b>实测值</b> 实测指标　（不在 README 中，来自 GitHub API）</span></li><li>OpenUI Lang需要学习新的语言规范。 <span class="basis doc" title="已在 README 原文中逐字核对">README 依据 ✓</span><span class="q"><b>原文</b> OpenUI Lang uses up to 67% fewer tokens than JSON.（逐字核对通过）</span></li><li>仅支持React、Vue、Svelte和Angular框架，其他框架需要自行适配。 <span class="basis doc" title="已在 README 原文中逐字核对">README 依据 ✓</span><span class="q"><b>原文</b> A framework-agnostic core powers first-party runtimes for React, Vue, Svelte, and Angular（逐字核对通过）</span></li><li>项目文档可能不够完善。 <span class="basis">通用判断</span></li></ol>
+  </div>
+</div>
+<div class="pcard">
+  <div class="ph">
+    <div class="phl">
+      <a class="repo" href="https://github.com/mvanhorn/last30days-skill" target="_blank" rel="noopener">mvanhorn/last30days-skill</a>
+      <div class="cnname">社交媒体搜索引擎</div>
+    </div>
+    <span class="badges"><span class="bdg amber">双榜命中</span><span class="bdg red">星榜 No.6</span><span class="bdg blue">飙升榜 No.10</span><span class="bdg grey">Python</span></span>
+  </div>
+  <div class="nums">
+    <div><span class="k">总 star</span><span class="v">81,447</span></div>
+    <div><span class="k">本周新增</span><span class="v r">+4,233</span></div>
+    <div><span class="k">周增速</span><span class="v r">5.2%</span></div>
+    <div><span class="k">fork / star</span><span class="v">9.3%</span></div>
+    <div><span class="k">许可证</span><span class="v">MIT</span></div>
+    <div><span class="k">最近提交</span><span class="v">今天</span></div>
+    <div><span class="k">Issue 关闭率</span><span class="v">96.1%</span></div>
+    <div><span class="k">未关闭 Issue</span><span class="v">53</span></div>
+  </div>
+  <div class="fields">
+    <div class="f"><span class="lab">它是什么</span><span class="val">AI代理社交搜索引擎，从多个平台搜索信息并评分</span></div>
+    <div class="f"><span class="lab">有什么用</span><span class="val">解决了跨平台信息分散问题，整合社交媒体内容，提供基于用户真实关注度的评分结果</span></div>
+  </div>
+  <div class="you lo">
+    <b>对你的意义 · 无关</b>
+    这个社交媒体搜索引擎与工业软件实施、数据清洗等工作无直接关联。除非需要研究社交媒体上关于特定工业话题的讨论，否则不会提升工作效率。
+  </div>
+  <div class="rate">
+    <span class="stars">★★★★<span class="off">★</span></span>
+    <span class="txt">加分项：高star数、高Issue关闭率、最近持续提交；扣分项：功能相对单一，仅限社交媒体搜索</span>
+  </div>
+  <div class="cons">
+    <div class="t">缺点与坑</div>
+    <ol><li>每个平台都是独立的花园，有自己的API、令牌和认证 <span class="basis doc" title="已在 README 原文中逐字核对">README 依据 ✓</span><span class="q"><b>原文</b> Each platform is a walled garden with its own API, its own tokens, its own auth.（逐字核对通过）</span></li><li>无法从其他地方获取这种搜索，因为没有单个AI能访问所有平台 <span class="basis doc" title="已在 README 原文中逐字核对">README 依据 ✓</span><span class="q"><b>原文</b> You can&#x27;t get this search anywhere else because no single AI has access to all of it.（逐字核对通过）</span></li><li>Reddit、HN、Polymarket和GitHub可立即使用，但公司主题的专利申请和职业页面需要特定条件 <span class="basis doc" title="已在 README 原文中逐字核对">README 依据 ✓</span><span class="q"><b>原文</b> Zero config. Reddit, HN, Polymarket, and GitHub work immediately, and so do patent filings and careers pages when your topic is a company.（逐字核对通过）</span></li><li>仍有53条未关闭的Issue需要解决 <span class="basis doc" title="来自 GitHub API 实测的硬指标">实测指标</span><span class="q"><b>实测值</b> 实测指标　（不在 README 中，来自 GitHub API）</span></li><li>X、YouTube、TikTok等平台需要额外的设置步骤才能解锁 <span class="basis doc" title="已在 README 原文中逐字核对">README 依据 ✓</span><span class="q"><b>原文</b> Run it once and the setup wizard unlocks X, YouTube, TikTok, arXiv, Techmeme, and more in 30 seconds.（逐字核对通过）</span></li></ol>
+  </div>
+</div>
+<div class="pcard">
+  <div class="ph">
+    <div class="phl">
+      <a class="repo" href="https://github.com/google-labs-code/stitch-skills" target="_blank" rel="noopener">google-labs-code/stitch-skills</a>
+      <div class="cnname">代理技能库</div>
+    </div>
+    <span class="badges"><span class="bdg amber">双榜命中</span><span class="bdg red">星榜 No.9</span><span class="bdg blue">飙升榜 No.5</span><span class="bdg grey">TypeScript</span></span>
+  </div>
+  <div class="nums">
+    <div><span class="k">总 star</span><span class="v">16,962</span></div>
+    <div><span class="k">本周新增</span><span class="v r">+2,853</span></div>
+    <div><span class="k">周增速</span><span class="v r">16.8%</span></div>
+    <div><span class="k">fork / star</span><span class="v">11.4%</span></div>
+    <div><span class="k">许可证</span><span class="v">Apache-2.0</span></div>
+    <div><span class="k">最近提交</span><span class="v">昨天</span></div>
+    <div><span class="k">Issue 关闭率</span><span class="v">70.6%</span></div>
+    <div><span class="k">未关闭 Issue</span><span class="v">22</span></div>
+  </div>
+  <div class="fields">
+    <div class="f"><span class="lab">它是什么</span><span class="val">Google Stitch 的代理技能库，包含 16 个兼容多种编码工具的设计与构建技能。</span></div>
+    <div class="f"><span class="lab">有什么用</span><span class="val">为开发者提供与 Google Stitch 无缝集成的代码生成与设计能力，简化设计到代码的转换流程。</span></div>
+  </div>
+  <div class="you lo">
+    <b>对你的意义 · 无关</b>
+    此项目专注于代理技能和代码生成，与读者的三维可视化、电力设计、GIS 和 IoT 数据处理等专业领域无直接关联。虽然项目本身成熟度高，但无法直接应用于读者的工作场景。
+  </div>
+  <div class="rate">
+    <span class="stars">★★★★★<span class="off"></span></span>
+    <span class="txt">加分项：高星数、持续更新、多工具兼容；扣分项：Issue 关闭率一般。</span>
+  </div>
+  <div class="cons">
+    <div class="t">缺点与坑</div>
+    <ol><li>技能之间存在相互依赖关系，需完整安装避免功能缺失 <span class="basis doc" title="已在 README 原文中逐字核对">README 依据 ✓</span><span class="q"><b>原文</b> Stitch Design Skills often have inter-dependencies（逐字核对通过）</span></li><li>API密钥需妥善管理，禁止提交到git仓库 <span class="basis doc" title="已在 README 原文中逐字核对">README 依据 ✓</span><span class="q"><b>原文</b> store API keys in your global/user config or environment variables — never commit keys to git（逐字核对通过）</span></li><li>文档链接可能重定向错误，需手动调整路径 <span class="basis doc" title="已在 README 原文中逐字核对">README 依据 ✓</span><span class="q"><b>原文</b> If a link on stitch.withgoogle.com/docs redirects incorrectly, open the target path under the same host（逐字核对通过）</span></li><li>项目存在22条未关闭的Issue，问题解决不够及时 <span class="basis doc" title="来自 GitHub API 实测的硬指标">实测指标</span><span class="q"><b>实测值</b> 实测指标　（不在 README 中，来自 GitHub API）</span></li><li>仅支持Google Stitch平台，与其他设计工具集成有限 <span class="basis">通用判断</span></li></ol>
+  </div>
+</div>
+<div class="pcard">
+  <div class="ph">
+    <div class="phl">
+      <a class="repo" href="https://github.com/cursor/plugins" target="_blank" rel="noopener">cursor/plugins</a>
+      <div class="cnname">Cursor插件库</div>
+    </div>
+    <span class="badges"><span class="bdg blue">飙升榜 No.8</span><span class="bdg grey">TypeScript</span></span>
+  </div>
+  <div class="nums">
+    <div><span class="k">总 star</span><span class="v">22,108</span></div>
+    <div><span class="k">本周新增</span><span class="v r">+1,798</span></div>
+    <div><span class="k">周增速</span><span class="v r">8.1%</span></div>
+    <div><span class="k">fork / star</span><span class="v">12.6%</span></div>
+    <div><span class="k">许可证</span><span class="v">无</span></div>
+    <div><span class="k">最近提交</span><span class="v">昨天</span></div>
+    <div><span class="k">Issue 关闭率</span><span class="v">14.9%</span></div>
+    <div><span class="k">未关闭 Issue</span><span class="v">766</span></div>
+  </div>
+  <div class="fields">
+    <div class="f"><span class="lab">它是什么</span><span class="val">Cursor编辑器的官方插件集合，包含多种开发者工具、SaaS产品集成和生产力工具。</span></div>
+    <div class="f"><span class="lab">有什么用</span><span class="val">提供丰富的插件生态系统，扩展编辑器功能，减少重复工作，加速开发流程，提升团队协作效率。</span></div>
+  </div>
+  <div class="you mid">
+    <b>对你的意义 · 低相关</b>
+    对于工业软件实施工程师而言，此插件库中的某些工具可能对编写自动化脚本和数据处理有帮助，特别是CLI工具和数据处理相关插件。但大部分插件专注于代码开发和团队协作，与读者的工业软件实施和三维可视化工作领域直接关联性不高。
+  </div>
+  <div class="rate">
+    <span class="stars">★★★★<span class="off">★</span></span>
+    <span class="txt">加分：插件丰富多样，star数高，活跃维护；扣分：Issue关闭率偏低，部分插件文档可能不完善。</span>
+  </div>
+  <div class="cons">
+    <div class="t">缺点与坑</div>
+    <ol><li>项目未明确声明许可证类型 <span class="basis doc" title="来自 GitHub API 实测的硬指标">实测指标</span><span class="q"><b>实测值</b> 实测指标　（不在 README 中，来自 GitHub API）</span></li><li>Issue关闭率仅为14.9%，表明问题响应和处理效率较低 <span class="basis doc" title="来自 GitHub API 实测的硬指标">实测指标</span><span class="q"><b>实测值</b> 实测指标　（不在 README 中，来自 GitHub API）</span></li><li>Each plugin is a standalone directory at the repository root with its own .cursor-plugin/plugin.json manifest. <span class="basis doc" title="已在 README 原文中逐字核对">README 依据 ✓</span><span class="q"><b>原文</b> Each plugin is a standalone directory at the repository root with its own .cursor-plugin/plugin.json manifest.（逐字核对通过）</span></li><li>Plugins for popular developer tools, frameworks, and SaaS products <span class="basis doc" title="已在 README 原文中逐字核对">README 依据 ✓</span><span class="q"><b>原文</b> Plugins for popular developer tools, frameworks, and SaaS products（逐字核对通过）</span></li><li>CLI-backed repo compatibility scans plus agents that audit startup, validation, and docs against reality. <span class="basis doc" title="已在 README 原文中逐字核对">README 依据 ✓</span><span class="q"><b>原文</b> CLI-backed repo compatibility scans plus agents that audit startup, validation, and docs against reality.（逐字核对通过）</span></li></ol>
+  </div>
+</div>
+  </section>
+
+  <section class="appendix">
+    <h2><span class="dot" style="background:#8b949e"></span>附：榜单速览<span class="cnt">按需查看</span></h2>
+    <div class="sec-hint">正文已按去重后的 12 个项目详解完毕。以下是两个原始 Top10 榜单，供速览或核对，不看也不影响。</div>
+
+    <h3 class="bh"><span class="dot" style="background:#d92b2b"></span>本周星最多 Top10<span class="cnt">按本周新增 star 绝对量排序</span></h3>
+    <div class="sec-hint">衡量「这周谁最出圈」。大牌项目靠存量惯性也容易上榜，注意配合飙升榜一起看。</div>
+    <div class="board"><a class="row" href="https://github.com/stablyai/orca" target="_blank" rel="noopener"><span class="rk top">1</span><span class="nm"><b>stablyai/orca</b><i>AI代理平台 · TypeScript</i></span><span class="tagbar"><span class="hit">双榜</span></span><span class="cell"><em>15,240</em><u>周增 star · 总量 160,150</u></span></a><a class="row" href="https://github.com/elementalsouls/Claude-BugHunter" target="_blank" rel="noopener"><span class="rk t2">2</span><span class="nm"><b>elementalsouls/Claude-BugHunter</b><i>漏洞狩猎技能包 · Python</i></span><span class="tagbar"><span class="hit">双榜</span></span><span class="cell"><em>7,983</em><u>周增 star · 总量 35,894</u></span></a><a class="row" href="https://github.com/VoltAgent/awesome-design-md" target="_blank" rel="noopener"><span class="rk t2">3</span><span class="nm"><b>VoltAgent/awesome-design-md</b><i>设计系统库 · Unknown</i></span><span class="cell"><em>5,939</em><u>周增 star · 总量 135,768</u></span></a><a class="row" href="https://github.com/obra/superpowers" target="_blank" rel="noopener"><span class="rk">4</span><span class="nm"><b>obra/superpowers</b><i>智能体开发框架 · Shell</i></span><span class="cell"><em>5,642</em><u>周增 star · 总量 333,894</u></span></a><a class="row" href="https://github.com/cathrynlavery/diagram-design" target="_blank" rel="noopener"><span class="rk">5</span><span class="nm"><b>cathrynlavery/diagram-design</b><i>图表设计工具 · HTML</i></span><span class="tagbar"><span class="hit">双榜</span></span><span class="cell"><em>4,658</em><u>周增 star · 总量 79,900</u></span></a><a class="row" href="https://github.com/mvanhorn/last30days-skill" target="_blank" rel="noopener"><span class="rk">6</span><span class="nm"><b>mvanhorn/last30days-skill</b><i>社交媒体搜索引擎 · Python</i></span><span class="tagbar"><span class="hit">双榜</span></span><span class="cell"><em>4,233</em><u>周增 star · 总量 81,447</u></span></a><a class="row" href="https://github.com/zhouxiaoka/autoclip" target="_blank" rel="noopener"><span class="rk">7</span><span class="nm"><b>zhouxiaoka/autoclip</b><i>AI视频剪辑工具 · Python</i></span><span class="tagbar"><span class="hit">双榜</span></span><span class="cell"><em>4,162</em><u>周增 star · 总量 22,637</u></span></a><a class="row" href="https://github.com/thesysdev/openui" target="_blank" rel="noopener"><span class="rk">8</span><span class="nm"><b>thesysdev/openui</b><i>生成式UI框架 · TypeScript</i></span><span class="tagbar"><span class="hit">双榜</span></span><span class="cell"><em>3,232</em><u>周增 star · 总量 19,266</u></span></a><a class="row" href="https://github.com/google-labs-code/stitch-skills" target="_blank" rel="noopener"><span class="rk">9</span><span class="nm"><b>google-labs-code/stitch-skills</b><i>代理技能库 · TypeScript</i></span><span class="tagbar"><span class="hit">双榜</span></span><span class="cell"><em>2,853</em><u>周增 star · 总量 16,962</u></span></a><a class="row" href="https://github.com/kunkundi/crossdesk" target="_blank" rel="noopener"><span class="rk">10</span><span class="nm"><b>kunkundi/crossdesk</b><i>跨平台远程桌面 · C++</i></span><span class="tagbar"><span class="hit">双榜</span></span><span class="cell"><em>2,822</em><u>周增 star · 总量 12,059</u></span></a></div>
+
+    <h3 class="bh"><span class="dot" style="background:#2563eb"></span>飙升最快 Top10<span class="cnt">按 本周新增 ÷ 总 star 排序</span></h3>
+    <div class="sec-hint">衡量「谁在从小变大」。已过滤总 star 低于 200 的新建仓库，避免刷榜。这个榜单常能挖到星榜看不见的黑马。</div>
+    <div class="board"><a class="row" href="https://github.com/anthropics/formal-math" target="_blank" rel="noopener"><span class="rk top">1</span><span class="nm"><b>anthropics/formal-math</b><i>数学形式化库 · Lean</i></span><span class="cell"><em>44.7%</em><u>周增速 · 周增 949</u></span></a><a class="row" href="https://github.com/kunkundi/crossdesk" target="_blank" rel="noopener"><span class="rk t2">2</span><span class="nm"><b>kunkundi/crossdesk</b><i>跨平台远程桌面 · C++</i></span><span class="cell"><em>23.4%</em><u>周增速 · 周增 2,822</u></span></a><a class="row" href="https://github.com/elementalsouls/Claude-BugHunter" target="_blank" rel="noopener"><span class="rk t2">3</span><span class="nm"><b>elementalsouls/Claude-BugHunter</b><i>漏洞狩猎技能包 · Python</i></span><span class="cell"><em>22.2%</em><u>周增速 · 周增 7,983</u></span></a><a class="row" href="https://github.com/zhouxiaoka/autoclip" target="_blank" rel="noopener"><span class="rk">4</span><span class="nm"><b>zhouxiaoka/autoclip</b><i>AI视频剪辑工具 · Python</i></span><span class="cell"><em>18.4%</em><u>周增速 · 周增 4,162</u></span></a><a class="row" href="https://github.com/google-labs-code/stitch-skills" target="_blank" rel="noopener"><span class="rk">5</span><span class="nm"><b>google-labs-code/stitch-skills</b><i>代理技能库 · TypeScript</i></span><span class="cell"><em>16.8%</em><u>周增速 · 周增 2,853</u></span></a><a class="row" href="https://github.com/thesysdev/openui" target="_blank" rel="noopener"><span class="rk">6</span><span class="nm"><b>thesysdev/openui</b><i>生成式UI框架 · TypeScript</i></span><span class="cell"><em>16.8%</em><u>周增速 · 周增 3,232</u></span></a><a class="row" href="https://github.com/stablyai/orca" target="_blank" rel="noopener"><span class="rk">7</span><span class="nm"><b>stablyai/orca</b><i>AI代理平台 · TypeScript</i></span><span class="cell"><em>9.5%</em><u>周增速 · 周增 15,240</u></span></a><a class="row" href="https://github.com/cursor/plugins" target="_blank" rel="noopener"><span class="rk">8</span><span class="nm"><b>cursor/plugins</b><i>Cursor插件库 · TypeScript</i></span><span class="cell"><em>8.1%</em><u>周增速 · 周增 1,798</u></span></a><a class="row" href="https://github.com/cathrynlavery/diagram-design" target="_blank" rel="noopener"><span class="rk">9</span><span class="nm"><b>cathrynlavery/diagram-design</b><i>图表设计工具 · HTML</i></span><span class="cell"><em>5.8%</em><u>周增速 · 周增 4,658</u></span></a><a class="row" href="https://github.com/mvanhorn/last30days-skill" target="_blank" rel="noopener"><span class="rk">10</span><span class="nm"><b>mvanhorn/last30days-skill</b><i>社交媒体搜索引擎 · Python</i></span><span class="cell"><em>5.2%</em><u>周增速 · 周增 4,233</u></span></a></div>
+  </section>
+
+  <footer>
+    <div class="l"><b>生成方式</b><span>fnOS NAS 定时任务 → 抓取榜单 → AI 逐项分析 → 渲染网页 → 微信推送</span></div>
+    <div class="l"><b>数据来源</b><span>https://github.com/trending?since=weekly</span></div>
+    <p>榜单数据抓取自 GitHub Trending 周榜页面；许可证、最近提交、Issue 关闭率来自 GitHub API；四项硬指标均为实测值。AI 推荐指数为模型综合评估，不是真实用户评分，主观判断已与硬指标分列展示。飙升榜已过滤总 star 低于 200 的仓库，避免新建仓库刷榜。</p>
+  </footer>
+
+</div>
+</body>
+</html>
