@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>GitHub 月度精选 · 2026-12</title><style>
+:root{
+  --bg:#f4f6f8; --card:#ffffff; --ink:#1a1d21; --ink2:#57606a; --ink3:#8b949e;
+  --line:#e3e7eb; --red:#d92b2b; --red-soft:#fdecec; --blue:#2563eb; --blue-soft:#eaf1fe;
+  --amber:#c77800; --amber-soft:#fdf3e2; --green:#1a7f4b; --green-soft:#e8f6ee;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  line-height:1.72; font-size:15px; -webkit-font-smoothing:antialiased;
+  padding:0 0 56px;
+}
+.wrap{max-width:780px;margin:0 auto;padding:0 16px}
+
+/* header */
+.hero{background:var(--card);border-bottom:1px solid var(--line);padding:30px 0 26px;margin-bottom:22px}
+.hero .kicker{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;
+  letter-spacing:.14em;color:var(--red);background:var(--red-soft);padding:5px 12px;border-radius:999px}
+.hero h1{font-size:29px;line-height:1.3;margin:16px 0 8px;letter-spacing:-.01em}
+.hero .sub{color:var(--ink2);font-size:14px}
+.hero .period{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.hero .period span{font-size:12.5px;color:var(--ink2);background:var(--bg);
+  border:1px solid var(--line);padding:4px 11px;border-radius:7px}
+
+/* section */
+section{margin-bottom:26px}
+h2{font-size:19px;display:flex;align-items:center;gap:10px;margin-bottom:4px}
+h2 .dot,.bh .dot{width:9px;height:9px;border-radius:3px;flex:none}
+h2 .cnt{margin-left:auto;font-size:12px;font-weight:500;color:var(--ink3)}
+.sec-hint{color:var(--ink2);font-size:13.5px;margin:6px 0 14px}
+.legend{display:flex;flex-wrap:wrap;gap:7px 15px;margin:11px 0 16px;font-size:11.5px;
+  color:var(--ink2);background:var(--card);border:1px solid var(--line);
+  border-radius:10px;padding:10px 14px}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.legend .basis{margin-left:0}
+
+/* overview */
+.ov{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+.ov h3{font-size:17px;margin-bottom:12px}
+.ov ul{list-style:none;display:flex;flex-direction:column;gap:11px}
+.ov li{position:relative;padding-left:20px;font-size:14.3px;color:#333a42}
+.ov li::before{content:"";position:absolute;left:4px;top:10px;width:6px;height:6px;
+  border-radius:2px;background:var(--red);opacity:.75}
+
+/* board */
+.board{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.row{display:flex;align-items:center;gap:12px;padding:11px 16px;border-top:1px solid var(--line);
+  text-decoration:none;color:inherit}
+.row:first-child{border-top:none}
+.rk{flex:none;width:25px;height:25px;border-radius:7px;display:grid;place-items:center;
+  font-size:12.5px;font-weight:700;background:var(--bg);color:var(--ink2)}
+.rk.top{background:linear-gradient(135deg,#e03131,#b31f1f);color:#fff}
+.rk.t2{background:var(--blue);color:#fff}
+.nm{flex:1;min-width:0}
+.nm b{display:block;font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;
+  text-overflow:ellipsis;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.nm i{font-style:normal;font-size:12px;color:var(--ink2);display:block;white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis}
+.bh{font-size:15px;font-weight:700;display:flex;align-items:center;gap:9px;margin:24px 0 4px}
+.bh .cnt{font-size:12px;font-weight:500;color:var(--ink3);margin-left:auto}
+.bh:first-of-type{margin-top:6px}
+.cell{flex:none;text-align:right;min-width:74px}
+.cell em{display:block;font-style:normal;font-size:14.5px;font-weight:700;color:var(--red)}
+.cell u{text-decoration:none;font-size:11px;color:var(--ink3)}
+.tagbar{flex:none;width:56px;text-align:right}
+.hit{display:inline-block;font-size:10px;font-weight:700;padding:2px 6px;border-radius:5px;
+  background:var(--amber-soft);color:var(--amber);letter-spacing:.02em}
+
+/* project card */
+.pcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;
+  margin-bottom:14px}
+.pcard .ph{display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap;margin-bottom:13px}
+.pcard .phl{flex:1;min-width:190px}
+.pcard .repo{font-size:14px;font-weight:600;color:var(--ink2);text-decoration:none;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;word-break:break-all}
+.pcard .repo:hover{color:var(--blue)}
+.cnname{font-size:19px;font-weight:700;letter-spacing:-.01em;margin-top:4px;line-height:1.45}
+.cnname::before{content:"";display:inline-block;width:4px;height:16px;background:var(--red);
+  border-radius:2px;margin-right:9px;vertical-align:-2px}
+.badges{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.bdg{font-size:10.5px;font-weight:700;padding:3px 8px;border-radius:6px;white-space:nowrap}
+.bdg.red{background:var(--red-soft);color:var(--red)}
+.bdg.amber{background:var(--amber-soft);color:var(--amber)}
+.bdg.blue{background:var(--blue-soft);color:var(--blue)}
+.bdg.grey{background:var(--bg);color:var(--ink2);border:1px solid var(--line)}
+
+.nums{display:flex;flex-wrap:wrap;gap:0;border:1px solid var(--line);border-radius:10px;
+  overflow:hidden;margin:12px 0 14px}
+.nums div{flex:1;min-width:88px;padding:8px 12px;border-left:1px solid var(--line)}
+.nums div:first-child{border-left:none}
+.nums .k{font-size:11px;color:var(--ink3);display:block}
+.nums .v{font-size:15px;font-weight:700}
+.nums .v.r{color:var(--red)}
+
+.fields{display:flex;flex-direction:column;gap:9px}
+.f{display:flex;gap:9px;font-size:14.2px}
+.f .lab{flex:none;width:72px;font-size:12px;font-weight:700;color:var(--ink2);
+  padding-top:2px;text-align:right}
+.f .val{flex:1;color:#333a42}
+.f .val.ai{color:var(--ink2);font-size:13.6px}
+
+.you{margin-top:11px;border-radius:10px;padding:11px 14px;font-size:13.8px;
+  border-left:3px solid var(--line);background:var(--bg)}
+.you.hi{border-left-color:var(--red);background:var(--red-soft)}
+.you.mid{border-left-color:var(--blue);background:var(--blue-soft)}
+.you.lo{border-left-color:var(--ink3);background:var(--bg)}
+.you b{font-size:12px;display:block;margin-bottom:3px;letter-spacing:.02em}
+
+.rate{display:flex;align-items:center;gap:9px;margin:14px 0 0;padding-top:13px;
+  border-top:1px dashed var(--line);flex-wrap:wrap}
+.stars{font-size:16px;letter-spacing:2px;color:#e0a52e}
+.stars .off{color:#d6dbe0}
+.rate .txt{font-size:12.5px;color:var(--ink2);flex:1;min-width:180px}
+.ratio-badge{font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;
+  background:var(--red-soft);color:var(--red)}
+
+.cons{margin-top:14px}
+.cons .t{font-size:12px;font-weight:700;color:var(--ink2);margin-bottom:7px;letter-spacing:.02em}
+.cons ol{list-style:none;counter-reset:c;display:flex;flex-direction:column;gap:7px}
+.cons li{counter-increment:c;position:relative;padding-left:24px;font-size:13.6px;color:#3b424a}
+.cons li::before{content:counter(c);position:absolute;left:0;top:2px;width:16px;height:16px;
+  border-radius:5px;background:var(--bg);border:1px solid var(--line);color:var(--ink3);
+  font-size:10px;font-weight:700;display:grid;place-items:center}
+.basis{display:inline-block;font-size:10px;font-weight:700;padding:1px 6px;border-radius:4px;
+  background:var(--bg);border:1px solid var(--line);color:var(--ink3);margin-left:7px;
+  vertical-align:1px;white-space:nowrap}
+.basis.doc{background:var(--green-soft);border-color:#bfe3cf;color:var(--green)}
+.basis.part{background:var(--blue-soft);border-color:#c6d8fb;color:var(--blue)}
+.basis.warn{background:var(--amber-soft);border-color:#f0dcb4;color:var(--amber)}
+.cons .q{display:block;margin:3px 0 1px;font-size:11.5px;line-height:1.5;color:var(--ink3);
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;word-break:break-word}
+.cons .q b{color:var(--ink2);font-weight:600}
+
+footer{margin-top:30px;padding:18px 20px;background:var(--card);border:1px solid var(--line);
+  border-radius:14px;color:var(--ink2);font-size:12.5px}
+footer .l{display:flex;gap:8px;margin-bottom:7px;flex-wrap:wrap}
+footer .l b{color:var(--ink)} footer .l span{color:var(--ink3)}
+footer p{margin-top:8px;line-height:1.65}
+@media(max-width:520px){
+  .hero h1{font-size:23px}
+  .nums div{min-width:50%}
+  .f .lab{width:100%;text-align:left;padding-top:0}
+  .f{flex-direction:column;gap:1px}
+}
+</style></head><body>
+<div class="hero"><div class="wrap">
+  <span class="kicker">GITHUB MONTHLY · 2026-12</span>
+  <h1>GitHub 月度精选</h1>
+  <div class="sub">本月周榜去重汇总 · 按上榜次数与推荐指数重排</div>
+  <div class="period">
+    <span>周期 2026-12-07 ~ 2027-01-03</span>
+    <span>汇总 4 期周报</span>
+    <span>去重后 41 个项目</span>
+    <span>生成于 2026-12-28 08:29</span>
+  </div>
+</div></div>
+<div class="wrap">
+  <section><div class="ov"><h3>AI工具持续领跑开发生态</h3><ul><li>AI工具持续领跑榜单，7个跨周反复上榜项目中6个与AI相关，说明AI代理和助手工具已成为开发者日常刚需。其中stablyai/orca连续3周上榜，平均推荐4.0★，反映AI管理工具有稳定市场需求。</li><li>设计系统文件库(VoltAgent/awesome-design-md)以4.5★高评分仅上榜2次，与AI工具形成鲜明对比，表明高质量设计资源库仍有挖掘空间，非AI领域项目存在被低估可能。</li><li>单周爆发式增长项目如GNM人体建模系统(64.2%)和AI安全扫描器(59.6%)热度消退较快，缺乏持续上榜，反映部分AI工具属概念验证阶段，实用性有待检验。</li><li>下月应重点关注AI代理技能库的整合趋势，特别是google-labs-code/stitch-skills和sickn33/agentic-awesome-skills等可重用技能集合，观察AI开发生态是否向模块化方向发展。</li></ul></div></section>
+  <section>
+    <h2><span class="dot" style="background:#c77800"></span>本月榜单 Top15
+      <span class="cnt">按 上榜次数 ×（平均推荐指数+1）排序</span></h2>
+    <div class="sec-hint">只在某一周出现过一次的项目分值最低，反复上榜的项目分值最高——
+    这是把「一时热度」和「真正的常青项目」区分开的办法。</div>
+    <div class="board"><a class="row" href="https://github.com/stablyai/orca" target="_blank" rel="noopener"><span class="rk top">1</span><span class="nm"><b>AI助手管理工具 / stablyai/orca</b><i>上榜 3 次 · 平均 4.0★</i></span><span class="tagbar"><span class="hit">3 次</span></span><span class="cell"><em>11.0%</em><u>最高周增速</u></span></a><a class="row" href="https://github.com/VoltAgent/awesome-design-md" target="_blank" rel="noopener"><span class="rk t2">2</span><span class="nm"><b>设计系统文件库 / VoltAgent/awesome-design-md</b><i>上榜 2 次 · 平均 4.5★</i></span><span class="tagbar"><span class="hit">2 次</span></span><span class="cell"><em>4.4%</em><u>最高周增速</u></span></a><a class="row" href="https://github.com/Leonxlnx/cinetic" target="_blank" rel="noopener"><span class="rk t2">3</span><span class="nm"><b>代码动效工作室 / Leonxlnx/cinetic</b><i>上榜 2 次 · 平均 4.0★</i></span><span class="tagbar"><span class="hit">2 次</span></span><span class="cell"><em>62.7%</em><u>最高周增速</u></span></a><a class="row" href="https://github.com/magnitudedev/magnitude" target="_blank" rel="noopener"><span class="rk">4</span><span class="nm"><b>分布式推理引擎 / magnitudedev/magnitude</b><i>上榜 2 次 · 平均 4.0★</i></span><span class="tagbar"><span class="hit">2 次</span></span><span class="cell"><em>46.3%</em><u>最高周增速</u></span></a><a class="row" href="https://github.com/BitterSecurity/Decepticon" target="_blank" rel="noopener"><span class="rk">5</span><span class="nm"><b>红队自动化工具 / BitterSecurity/Decepticon</b><i>上榜 2 次 · 平均 4.0★</i></span><span class="tagbar"><span class="hit">2 次</span></span><span class="cell"><em>45.0%</em><u>最高周增速</u></span></a><a class="row" href="https://github.com/Ray-lea/Argus" target="_blank" rel="noopener"><span class="rk">6</span><span class="nm"><b>系统全视 / Ray-lea/Argus</b><i>上榜 2 次 · 平均 4.0★</i></span><span class="tagbar"><span class="hit">2 次</span></span><span class="cell"><em>38.9%</em><u>最高周增速</u></span></a><a class="row" href="https://github.com/thesysdev/openui" target="_blank" rel="noopener"><span class="rk">7</span><span class="nm"><b>开放UI生成框架 / thesysdev/openui</b><i>上榜 2 次 · 平均 4.0★</i></span><span class="tagbar"><span class="hit">2 次</span></span><span class="cell"><em>19.8%</em><u>最高周增速</u></span></a><a class="row" href="https://github.com/google-labs-code/stitch-skills" target="_blank" rel="noopener"><span class="rk">8</span><span class="nm"><b>代理技能库 / google-labs-code/stitch-skills</b><i>上榜 1 次 · 平均 5.0★</i></span><span class="cell"><em>16.8%</em><u>最高周增速</u></span></a><a class="row" href="https://github.com/hindsightai/hindsight" target="_blank" rel="noopener"><span class="rk">9</span><span class="nm"><b>智能记忆系统 / hindsightai/hindsight</b><i>上榜 1 次 · 平均 5.0★</i></span><span class="cell"><em>10.6%</em><u>最高周增速</u></span></a><a class="row" href="https://github.com/sickn33/agentic-awesome-skills" target="_blank" rel="noopener"><span class="rk">10</span><span class="nm"><b>AI代理技能库 / sickn33/agentic-awesome-skills</b><i>上榜 1 次 · 平均 5.0★</i></span><span class="cell"><em>5.3%</em><u>最高周增速</u></span></a><a class="row" href="https://github.com/google/GNM" target="_blank" rel="noopener"><span class="rk">11</span><span class="nm"><b>GNM人体建模系统 / google/GNM</b><i>上榜 1 次 · 平均 4.0★</i></span><span class="cell"><em>64.2%</em><u>最高周增速</u></span></a><a class="row" href="https://github.com/openhackai/OpenHack" target="_blank" rel="noopener"><span class="rk">12</span><span class="nm"><b>AI安全扫描器 / openhackai/OpenHack</b><i>上榜 1 次 · 平均 4.0★</i></span><span class="cell"><em>59.6%</em><u>最高周增速</u></span></a><a class="row" href="https://github.com/kalil0321/reverse-api-engineer" target="_blank" rel="noopener"><span class="rk">13</span><span class="nm"><b>API 反向工程器 / kalil0321/reverse-api-engineer</b><i>上榜 1 次 · 平均 4.0★</i></span><span class="cell"><em>52.8%</em><u>最高周增速</u></span></a><a class="row" href="https://github.com/jesdga95/basalt" target="_blank" rel="noopener"><span class="rk">14</span><span class="nm"><b>黑岩推理引擎 / jesdga95/basalt</b><i>上榜 1 次 · 平均 4.0★</i></span><span class="cell"><em>50.0%</em><u>最高周增速</u></span></a><a class="row" href="https://github.com/twobirdsfly/Hentai-Park" target="_blank" rel="noopener"><span class="rk">15</span><span class="nm"><b>成人内容聚合器 / twobirdsfly/Hentai-Park</b><i>上榜 1 次 · 平均 4.0★</i></span><span class="cell"><em>47.8%</em><u>最高周增速</u></span></a></div>
+  </section>
+  <section>
+    <h2><span class="dot" style="background:#2563eb"></span>项目详解
+      <span class="cnt">15 个项目</span></h2>
+    <div class="sec-hint">取自各周周报中最新一次的分析结果，已按本月表现重排。</div>
+    
+<div class="pcard">
+  <div class="ph">
+    <div class="phl">
+      <a class="repo" href="https://github.com/stablyai/orca" target="_blank" rel="noopener">stablyai/orca</a>
+      <div class="cnname">AI助手管理工具</div>
+    </div>
+    <span class="badges"><span class="bdg amber">本月上榜 3 次</span><span class="bdg amber">双榜命中</span><span class="bdg red">星榜 No.1</span><span class="bdg blue">飙升榜 No.10</span><span class="bdg grey">TypeScript</span></span>
+  </div>
+  <div class="nums">
+    <div><span class="k">总 star</span><span class="v">198,818</span></div>
+    <div><span class="k">本周新增</span><span class="v r">+19,558</span></div>
+    <div><span class="k">周增速</span><span class="v r">9.8%</span></div>
+    <div><span class="k">fork / star</span><span class="v">6.5%</span></div>
+    <div><span class="k">许可证</span><span class="v">MIT</span></div>
+    <div><span class="k">最近提交</span><span class="v">今天</span></div>
+    <div><span class="k">Issue 关闭率</span><span class="v">62.5%</span></div>
+    <div><span class="k">未关闭 Issue</span><span class="v">15086</span></div>
+  </div>
+  <div class="fields">
+    <div class="f"><span class="lab">它是什么</span><span class="val">Orca是一个开源的AI代理管理平台，允许用户使用自己的AI订阅在多环境中运行AI助手。</span></div>
+    <div class="f"><span class="lab">有什么用</span><span class="val">解决了AI代理分散管理的问题，统一管理多个AI助手，支持多平台访问，提高工作效率和响应速度。</span></div>
+  </div>
+  <div class="you mid">
+    <b>对你的意义 · 低相关</b>
+    对于工业软件实施工程师而言，Orca可用于自动化脚本管理和数据处理流程优化。可结合AutoHotkey脚本实现更复杂的工业场景自动化，或用于处理PostgreSQL传感器数据和PLC点表转换。但需注意其对工业特定领域的支持有限。
+  </div>
+  <div class="rate">
+    <span class="stars">★★★★<span class="off">★</span></span>
+    <span class="txt">加分：star数高且增长快，支持多平台；扣分：Issue关闭率一般，未关闭Issue数量多。</span>
+  </div>
+  <div class="cons">
+    <div class="t">缺点与坑</div>
+    <ol><li>需要用户自备AI订阅和计算资源 <span class="basis doc" title="已在 README 原文中逐字核对">README 依据 ✓</span><span class="q"><b>原文</b> Bring your own everything: your Claude Code or Codex, your local or remote machines, your tools.（逐字核对通过）</span></li><li>依赖外部平台集成，主要支持Slack <span class="basis doc" title="已在 README 原文中逐字核对">README 依据 ✓</span><span class="q"><b>原文</b> Ask from Slack or your phone.（逐字核对通过）</span></li><li>需要保持应用运行才能接收通知 <span class="basis doc" title="已在 README 原文中逐字核对">README 依据 ✓</span><span class="q"><b>原文</b> When it needs you, it&#x27;s one tab away.（逐字核对通过）</span></li><li>大量未关闭的Issue(15086条) <span class="basis doc" title="来自 GitHub API 实测的硬指标">实测指标</span><span class="q"><b>实测值</b> 实测指标　（不在 README 中，来自 GitHub API）</span></li><li>Issue关闭率一般(62.5%) <span class="basis doc" title="来自 GitHub API 实测的硬指标">实测指标</span><span class="q"><b>实测值</b> 实测指标　（不在 README 中，来自 GitHub API）</span></li></ol>
+  </div>
+</div>
+<div class="pcard">
+  <div class="ph">
+    <div class="phl">
+      <a class="repo" href="https://github.com/VoltAgent/awesome-design-md" target="_blank" rel="noopener">VoltAgent/awesome-design-md</a>
+      <div class="cnname">设计系统文件库</div>
+    </div>
+    <span class="badges"><span class="bdg amber">本月上榜 2 次</span><span class="bdg red">星榜 No.8</span><span class="bdg grey">Unknown</span></span>
+  </div>
+  <div class="nums">
+    <div><span class="k">总 star</span><span class="v">140,134</span></div>
+    <div><span class="k">本周新增</span><span class="v r">+4,664</span></div>
+    <div><span class="k">周增速</span><span class="v r">3.3%</span></div>
+    <div><span class="k">fork / star</span><span class="v">10.9%</span></div>
+    <div><span class="k">许可证</span><span class="v">MIT</span></div>
+    <div><span class="k">最近提交</span><span class="v">2 天前</span></div>
+    <div><span class="k">Issue 关闭率</span><span class="v">22.7%</span></div>
+    <div><span class="k">未关闭 Issue</span><span class="v">310</span></div>
+  </div>
+  <div class="fields">
+    <div class="f"><span class="lab">它是什么</span><span class="val">一个收集流行品牌设计系统 DESIGN.md 文件的集合，可用于生成一致的 UI。</span></div>
+    <div class="f"><span class="lab">有什么用</span><span class="val">解决了设计系统文档格式不统一的问题，提供了标准化的 DESIGN.md 模板，使 AI 能准确生成符合品牌设计规范的 UI。</span></div>
+  </div>
+  <div class="you mid">
+    <b>对你的意义 · 低相关</b>
+    对于从事三维平台实施和电力设计软件的技术工程师来说，这个项目价值有限。它主要关注网页 UI 设计系统，而非工业软件或三维可视化界面。如果需要为工业软件创建一致的用户界面，可能需要寻找专门针对工业软件的设计系统。
+  </div>
+  <div class="rate">
+    <span class="stars">★★★★★<span class="off"></span></span>
+    <span class="txt">加分项：项目成熟度高，star 数量庞大，最近有活跃更新；扣分项：Issue 关闭率较低，未解决问题较多。</span>
+  </div>
+  <div class="cons">
+    <div class="t">缺点与坑</div>
+    <ol><li>Issue 关闭率仅 22.7% <span class="basis doc" title="来自 GitHub API 实测的硬指标">实测指标</span><span class="q"><b>实测值</b> 实测指标　（不在 README 中，来自 GitHub API）</span></li><li>有 310 条未关闭的 Issue <span class="basis doc" title="来自 GitHub API 实测的硬指标">实测指标</span><span class="q"><b>实测值</b> 实测指标　（不在 README 中，来自 GitHub API）</span></li><li>只支持网页 UI 设计系统 <span class="basis warn" title="声称来自 README，但未能在原文中逐字定位，请自行判断">依据待核</span><span class="q"><b>声称依据</b> Drop one into your project and let coding agents generate a matching UI.（未能在 README 原文中定位）</span></li><li>需要外部服务来获取特定网站的 DESIGN.md <span class="basis doc" title="已在 README 原文中逐字核对">README 依据 ✓</span><span class="q"><b>原文</b> You can request a DESIGN.md for specific website, including private requests delivered exclusively to you.（逐字核对通过）</span></li><li>没有提供工具来验证 DESIGN.md 文件的正确性 <span class="basis doc" title="已在 README 原文中逐字核对">README 依据 ✓</span><span class="q"><b>原文</b> It&#x27;s just a markdown file. No Figma exports, no JSON schemas, no special tooling.（逐字核对通过）</span></li></ol>
+  </div>
+</div>
+<div class="pcard">
+  <div class="ph">
+    <div class="phl">
+      <a class="repo" href="https://github.com/Leonxlnx/cinetic" target="_blank" rel="noopener">Leonxlnx/cinetic</a>
+      <div class="cnname">代码动效工作室</div>
+    </div>
+    <span class="badges"><span class="bdg amber">本月上榜 2 次</span><span class="bdg amber">双榜命中</span><span class="bdg red">星榜 No.2</span><span class="bdg blue">飙升榜 No.3</span><span class="bdg grey">TypeScript</span></span>
+  </div>
+  <div class="nums">
+    <div><span class="k">总 star</span><span class="v">14,362</span></div>
+    <div><span class="k">本周新增</span><span class="v r">+8,024</span></div>
+    <div><span class="k">周增速</span><span class="v r">55.9%</span></div>
+    <div><span class="k">fork / star</span><span class="v">6.3%</span></div>
+    <div><span class="k">许可证</span><span class="v">MIT</span></div>
+    <div><span class="k">最近提交</span><span class="v">昨天</span></div>
+    <div><span class="k">Issue 关闭率</span><span class="v">33.3%</span></div>
+    <div><span class="k">未关闭 Issue</span><span class="v">73</span></div>
+  </div>
+  <div class="fields">
+    <div class="f"><span class="lab">它是什么</span><span class="val">Cinetic是一个通过代码创建电影式启动影片和动态设计的工具，由编程代理驱动。</span></div>
+    <div class="f"><span class="lab">有什么用</span><span class="val">解决了从零开始制作专业动态设计的复杂问题，通过代码控制动画流程，提高创作效率和一致性。</span></div>
+  </div>
+  <div class="you mid">
+    <b>对你的意义 · 低相关</b>
+    对于工业软件实施工程师而言，Cinetic在三维可视化项目展示和产品演示方面有一定应用价值。可用于创建工业软件启动界面或功能演示视频，但需要额外学习TypeScript和相关API，与日常工作流程关联不大。
+  </div>
+  <div class="rate">
+    <span class="stars">★★★★<span class="off">★</span></span>
+    <span class="txt">加分项：项目活跃度高，文档完善；扣分项：Issue关闭率低(33.3%)，存在较多未解决问题。</span>
+  </div>
+  <div class="cons">
+    <div class="t">缺点与坑</div>
+    <ol><li>本地工具需要Python 3.10+和特定版本的FFmpeg。 <span class="basis doc" title="已在 README 原文中逐字核对">README 依据 ✓</span><span class="q"><b>原文</b> The bundled local tools use Python 3.10+ and FFmpeg with libx264 and ffprobe.（逐字核对通过）</span></li><li>逐帧Canvas导出需要额外安装Python Playwright和本地Chromium浏览器。 <span class="basis doc" title="已在 README 原文中逐字核对">README 依据 ✓</span><span class="q"><b>原文</b> For [frame-by-frame Canvas export](skills/cinetic-studio/references/tools.md#export-a-canvas-by-frame), add Python Playwright and a local Chromium browser.（逐字核对通过）</span></li><li>现有项目可以继续使用cinetic，暗示可能存在版本兼容性问题。 <span class="basis doc" title="已在 README 原文中逐字核对">README 依据 ✓</span><span class="q"><b>原文</b> Existing projects can continue using `cinetic`.（逐字核对通过）</span></li><li>安装时需要保持文件夹名称和内容完整，不能修改结构。 <span class="basis doc" title="已在 README 原文中逐字核对">README 依据 ✓</span><span class="q"><b>原文</b> Keep the folder name and contents intact.（逐字核对通过）</span></li><li>Issue关闭率仅为33.3%，表明项目维护存在一定问题。 <span class="basis doc" title="来自 GitHub API 实测的硬指标">实测指标</span><span class="q"><b>实测值</b> 实测指标　（不在 README 中，来自 GitHub API）</span></li></ol>
+  </div>
+</div>
+<div class="pcard">
+  <div class="ph">
+    <div class="phl">
+      <a class="repo" href="https://github.com/magnitudedev/magnitude" target="_blank" rel="noopener">magnitudedev/magnitude</a>
+      <div class="cnname">分布式推理引擎</div>
+    </div>
+    <span class="badges"><span class="bdg amber">本月上榜 2 次</span><span class="bdg amber">双榜命中</span><span class="bdg red">星榜 No.7</span><span class="bdg blue">飙升榜 No.8</span><span class="bdg grey">Rust</span></span>
+  </div>
+  <div class="nums">
+    <div><span class="k">总 star</span><span class="v">23,387</span></div>
+    <div><span class="k">本周新增</span><span class="v r">+4,510</span></div>
+    <div><span class="k">周增速</span><span class="v r">19.3%</span></div>
+    <div><span class="k">fork / star</span><span class="v">8.4%</span></div>
+    <div><span class="k">许可证</span><span class="v">Apache-2.0</span></div>
+    <div><span class="k">最近提交</span><span class="v">今天</span></div>
+    <div><span class="k">Issue 关闭率</span><span class="v">72.5%</span></div>
+    <div><span class="k">未关闭 Issue</span><span class="v">139</span></div>
+  </div>
+  <div class="fields">
+    <div class="f"><span class="lab">它是什么</span><span class="val">Magnitude 是一个开源推理引擎，可将模型分布在 GPU、RAM 和 SSD 上，使模型能在普通 Mac 和 PC 上运行。</span></div>
+    <div class="f"><span class="lab">有什么用</span><span class="val">它解决了在普通硬件上运行大型模型的问题，通过智能分配计算资源，提高了模型推理效率，降低了硬件门槛。</span></div>
+  </div>
+  <div class="you mid">
+    <b>对你的意义 · 低相关</b>
+    Magnitude 是一个在普通硬件上运行大型 AI 模型的推理引擎，与读者的工业软件实施、数据可视化和传感器数据对接工作没有直接关联。除非读者需要在工业环境中部署 AI 模型，否则该项目对当前工作的实用价值有限。
+  </div>
+  <div class="rate">
+    <span class="stars">★★★★<span class="off">★</span></span>
+    <span class="txt">加分项：项目活跃度高，最近有提交，star 数量增长快；扣分项：Issue 关闭率不是很高（72.5%）。</span>
+  </div>
+  <div class="cons">
+    <div class="t">缺点与坑</div>
+    <ol><li>特定版本的应用内更新失败，需要手动下载最新安装程序。 <span class="basis doc" title="已在 README 原文中逐字核对">README 依据 ✓</span><span class="q"><b>原文</b> In-app updates fail on those two versions.（逐字核对通过）</span></li><li>VRAM 需要至少容纳模型的活跃专家部分。 <span class="basis doc" title="已在 README 原文中逐字核对">README 依据 ✓</span><span class="q"><b>原文</b> VRAM needs to fit at least the active experts for a model（逐字核对通过）</span></li><li>更快的 NVMe SSD（如 PCIe 5.0）能加速磁盘溢出部分的处理。 <span class="basis doc" title="已在 README 原文中逐字核对">README 依据 ✓</span><span class="q"><b>原文</b> a faster NVMe SSD (like PCIe 5.0) speeds up anything that spills to disk（逐字核对通过）</span></li><li>Magnitude 会分析您的机器并推荐最佳模型，下载前需要系统资源。 <span class="basis doc" title="已在 README 原文中逐字核对">README 依据 ✓</span><span class="q"><b>原文</b> Magnitude profiles your machine and recommends the best models before you download anything.（逐字核对通过）</span></li><li>能在 VRAM 和 RAM 中缓存更多专家，运行速度更快，性能依赖于硬件配置。 <span class="basis doc" title="已在 README 原文中逐字核对">README 依据 ✓</span><span class="q"><b>原文</b> beyond that, the more experts you can cache in VRAM and RAM the faster it runs（逐字核对通过）</span></li></ol>
+  </div>
+</div>
+<div class="pcard">
+  <div class="ph">
+    <div class="phl">
+      <a class="repo" href="https://github.com/BitterSecurity/Decepticon" target="_blank" rel="noopener">BitterSecurity/Decepticon</a>
+      <div class="cnname">红队自动化工具</div>
+    </div>
+    <span class="badges"><span class="bdg amber">本月上榜 2 次</span><span class="bdg amber">双榜命中</span><span class="bdg red">星榜 No.4</span><span class="bdg blue">飙升榜 No.3</span><span class="bdg grey">Python</span></span>
+  </div>
+  <div class="nums">
+    <div><span class="k">总 star</span><span class="v">21,096</span></div>
+    <div><span class="k">本周新增</span><span class="v r">+9,491</span></div>
+    <div><span class="k">周增速</span><span class="v r">45.0%</span></div>
+    <div><span class="k">fork / star</span><span class="v">16.8%</span></div>
+    <div><span class="k">许可证</span><span class="v">Apache-2.0</span></div>
+    <div><span class="k">最近提交</span><span class="v">今天</span></div>
+    <div><span class="k">Issue 关闭率</span><span class="v">81.5%</span></div>
+    <div><span class="k">未关闭 Issue</span><span class="v">87</span></div>
+  </div>
+  <div class="fields">
+    <div class="f"><span class="lab">它是什么</span><span class="val">Decepticon是一款红队自动化黑客代理工具，提供CLI和Docker Compose栈，用于自主安全测试。</span></div>
+    <div class="f"><span class="lab">有什么用</span><span class="val">自动化红队测试流程，减少人工执行重复性安全测试的工作量，提高渗透测试效率，同时降低人为错误。</span></div>
+  </div>
+  <div class="you lo">
+    <b>对你的意义 · 无关</b>
+    作为工业软件实施工程师，您的工作主要涉及三维可视化、电力设计、GIS和工业IoT数据对接，与网络安全渗透测试领域无直接关联。Decepticon作为红队自动化工具，与您的日常工作场景不匹配。
+  </div>
+  <div class="rate">
+    <span class="stars">★★★★<span class="off">★</span></span>
+    <span class="txt">加分项：功能完整，提供CLI和Docker栈，文档齐全。扣分项：项目长期稳定性待验证。</span>
+  </div>
+  <div class="cons">
+    <div class="t">缺点与坑</div>
+    <ol><li>没有桌面应用和移动应用 <span class="basis doc" title="已在 README 原文中逐字核对">README 依据 ✓</span><span class="q"><b>原文</b> The desktop app is not released, and there is no mobile app.（逐字核对通过）</span></li><li>Rust运行时只是可选的源代码预览 <span class="basis doc" title="已在 README 原文中逐字核对">README 依据 ✓</span><span class="q"><b>原文</b> The Rust runtime is an opt-in source preview.（逐字核对通过）</span></li><li>Issue数量较多，关闭率有待提高 <span class="basis doc" title="来自 GitHub API 实测的硬指标">实测指标</span><span class="q"><b>实测值</b> 实测指标　（不在 README 中，来自 GitHub API）</span></li><li>项目可能还处于早期阶段 <span class="basis doc" title="已在 README 原文中逐字核对">README 依据 ✓</span><span class="q"><b>原文</b> Another AI hacker? Let us guess — it runs nmap and writes a report.（逐字核对通过）</span></li><li>可能只是传统工具的包装 <span class="basis doc" title="已在 README 原文中逐字核对">README 依据 ✓</span><span class="q"><b>原文</b> Another AI hacker? Let us guess — it runs nmap and writes a report.（逐字核对通过）</span></li></ol>
+  </div>
+</div>
+<div class="pcard">
+  <div class="ph">
+    <div class="phl">
+      <a class="repo" href="https://github.com/Ray-lea/Argus" target="_blank" rel="noopener">Ray-lea/Argus</a>
+      <div class="cnname">系统全视</div>
+    </div>
+    <span class="badges"><span class="bdg amber">本月上榜 2 次</span><span class="bdg amber">双榜命中</span><span class="bdg red">星榜 No.1</span><span class="bdg blue">飙升榜 No.5</span><span class="bdg grey">Rust</span></span>
+  </div>
+  <div class="nums">
+    <div><span class="k">总 star</span><span class="v">39,916</span></div>
+    <div><span class="k">本周新增</span><span class="v r">+11,111</span></div>
+    <div><span class="k">周增速</span><span class="v r">27.8%</span></div>
+    <div><span class="k">fork / star</span><span class="v">3.2%</span></div>
+    <div><span class="k">许可证</span><span class="v">AGPL-3.0</span></div>
+    <div><span class="k">最近提交</span><span class="v">今天</span></div>
+    <div><span class="k">Issue 关闭率</span><span class="v">68.9%</span></div>
+    <div><span class="k">未关闭 Issue</span><span class="v">246</span></div>
+  </div>
+  <div class="fields">
+    <div class="f"><span class="lab">它是什么</span><span class="val">Argus 是一款用 Rust 编写的现代 Windows 任务管理器，提供系统资源监控和进程管理功能。</span></div>
+    <div class="f"><span class="lab">有什么用</span><span class="val">Argus 提供了比系统自带任务管理器更直观的界面和更详细的系统资源监控，帮助用户快速识别系统瓶颈和资源消耗大户。</span></div>
+  </div>
+  <div class="you mid">
+    <b>对你的意义 · 低相关</b>
+    Argus 可用于监控系统资源使用情况，特别是在运行三维可视化软件和电力设计软件时，帮助识别性能瓶颈。对于需要频繁监控系统资源的技术支持工作有一定帮助，但与点云处理、OSGB、倾斜摄影、GIS 数据处理和工业 IoT 传感器数据对接等专业工作关联不大。
+  </div>
+  <div class="rate">
+    <span class="stars">★★★★<span class="off">★</span></span>
+    <span class="txt">加分项：界面美观，资源监控详细；扣分项：项目创建时间较短，稳定性待验证。</span>
+  </div>
+  <div class="cons">
+    <div class="t">缺点与坑</div>
+    <ol><li>仅支持 Windows 10/11 系统，无法在其他平台使用。 <span class="basis doc" title="来自 GitHub API 实测的硬指标">实测指标</span><span class="q"><b>实测值</b> 实测指标　（不在 README 中，来自 GitHub API）</span></li><li>使用 AGPL-3.0 许可证，商业使用需谨慎。 <span class="basis doc" title="来自 GitHub API 实测的硬指标">实测指标</span><span class="q"><b>实测值</b> 实测指标　（不在 README 中，来自 GitHub API）</span></li><li>项目创建时间较短，长期稳定性有待验证。 <span class="basis">通用判断</span></li><li>未关闭的 Issue 较多，可能存在已知问题未解决。 <span class="basis doc" title="来自 GitHub API 实测的硬指标">实测指标</span><span class="q"><b>实测值</b> 实测指标　（不在 README 中，来自 GitHub API）</span></li><li>作为任务管理器替代品，可能无法完全兼容所有专业软件的监控需求。 <span class="basis">通用判断</span></li></ol>
+  </div>
+</div>
+<div class="pcard">
+  <div class="ph">
+    <div class="phl">
+      <a class="repo" href="https://github.com/thesysdev/openui" target="_blank" rel="noopener">thesysdev/openui</a>
+      <div class="cnname">开放UI生成框架</div>
+    </div>
+    <span class="badges"><span class="bdg amber">本月上榜 2 次</span><span class="bdg amber">双榜命中</span><span class="bdg red">星榜 No.9</span><span class="bdg blue">飙升榜 No.7</span><span class="bdg grey">TypeScript</span></span>
+  </div>
+  <div class="nums">
+    <div><span class="k">总 star</span><span class="v">23,399</span></div>
+    <div><span class="k">本周新增</span><span class="v r">+4,643</span></div>
+    <div><span class="k">周增速</span><span class="v r">19.8%</span></div>
+    <div><span class="k">fork / star</span><span class="v">7.0%</span></div>
+    <div><span class="k">许可证</span><span class="v">MIT</span></div>
+    <div><span class="k">最近提交</span><span class="v">今天</span></div>
+    <div><span class="k">Issue 关闭率</span><span class="v">58.0%</span></div>
+    <div><span class="k">未关闭 Issue</span><span class="v">256</span></div>
+  </div>
+  <div class="fields">
+    <div class="f"><span class="lab">它是什么</span><span class="val">OpenUI 是一个全栈、框架无关的生成式 UI 框架，通过紧凑语言实现模型生成用户界面。</span></div>
+    <div class="f"><span class="lab">有什么用</span><span class="val">简化AI应用UI开发，减少65%以上token使用，支持渐进式渲染，实现模型输出直接转化为交互界面。</span></div>
+  </div>
+  <div class="you mid">
+    <b>对你的意义 · 低相关</b>
+    OpenUI 主要用于AI生成UI界面，与读者的三维平台实施、电力设计、GIS和IoT数据对接等专业领域关联度较低。不过，如果读者需要为工业数据可视化创建交互式界面，或构建基于AI的工业监控系统，OpenUI 可能提供一种快速开发方案。
+  </div>
+  <div class="rate">
+    <span class="stars">★★★★<span class="off">★</span></span>
+    <span class="txt">加分：项目快速增长，活跃度高；扣分：创建时间短，Issue关闭率中等</span>
+  </div>
+  <div class="cons">
+    <div class="t">缺点与坑</div>
+    <ol><li>项目明确表示与任何加密货币无关，避免用户混淆 <span class="basis doc" title="已在 README 原文中逐字核对">README 依据 ✓</span><span class="q"><b>原文</b> OpenUI has no official cryptocurrency, token, or coin.（逐字核对通过）</span></li><li>项目创建时间较短，2024年12月才创建，长期稳定性待验证 <span class="basis doc" title="来自 GitHub API 实测的硬指标">实测指标</span><span class="q"><b>实测值</b> 实测指标　（不在 README 中，来自 GitHub API）</span></li><li>未关闭Issue数量较多，关闭率58%，问题响应效率一般 <span class="basis doc" title="来自 GitHub API 实测的硬指标">实测指标</span><span class="q"><b>实测值</b> 实测指标　（不在 README 中，来自 GitHub API）</span></li><li>需要学习OpenUI Lang这一新语言，增加开发人员学习成本 <span class="basis">通用判断</span></li><li>主要关注前端UI生成，对于复杂工业数据处理能力有限 <span class="basis">通用判断</span></li></ol>
+  </div>
+</div>
+<div class="pcard">
+  <div class="ph">
+    <div class="phl">
+      <a class="repo" href="https://github.com/google-labs-code/stitch-skills" target="_blank" rel="noopener">google-labs-code/stitch-skills</a>
+      <div class="cnname">代理技能库</div>
+    </div>
+    <span class="badges"><span class="bdg amber">本月上榜 1 次</span><span class="bdg amber">双榜命中</span><span class="bdg red">星榜 No.9</span><span class="bdg blue">飙升榜 No.5</span><span class="bdg grey">TypeScript</span></span>
+  </div>
+  <div class="nums">
+    <div><span class="k">总 star</span><span class="v">16,962</span></div>
+    <div><span class="k">本周新增</span><span class="v r">+2,853</span></div>
+    <div><span class="k">周增速</span><span class="v r">16.8%</span></div>
+    <div><span class="k">fork / star</span><span class="v">11.4%</span></div>
+    <div><span class="k">许可证</span><span class="v">Apache-2.0</span></div>
+    <div><span class="k">最近提交</span><span class="v">昨天</span></div>
+    <div><span class="k">Issue 关闭率</span><span class="v">70.6%</span></div>
+    <div><span class="k">未关闭 Issue</span><span class="v">22</span></div>
+  </div>
+  <div class="fields">
+    <div class="f"><span class="lab">它是什么</span><span class="val">Google Stitch 的代理技能库，包含 16 个兼容多种编码工具的设计与构建技能。</span></div>
+    <div class="f"><span class="lab">有什么用</span><span class="val">为开发者提供与 Google Stitch 无缝集成的代码生成与设计能力，简化设计到代码的转换流程。</span></div>
+  </div>
+  <div class="you lo">
+    <b>对你的意义 · 无关</b>
+    此项目专注于代理技能和代码生成，与读者的三维可视化、电力设计、GIS 和 IoT 数据处理等专业领域无直接关联。虽然项目本身成熟度高，但无法直接应用于读者的工作场景。
+  </div>
+  <div class="rate">
+    <span class="stars">★★★★★<span class="off"></span></span>
+    <span class="txt">加分项：高星数、持续更新、多工具兼容；扣分项：Issue 关闭率一般。</span>
+  </div>
+  <div class="cons">
+    <div class="t">缺点与坑</div>
+    <ol><li>技能之间存在相互依赖关系，需完整安装避免功能缺失 <span class="basis doc" title="已在 README 原文中逐字核对">README 依据 ✓</span><span class="q"><b>原文</b> Stitch Design Skills often have inter-dependencies（逐字核对通过）</span></li><li>API密钥需妥善管理，禁止提交到git仓库 <span class="basis doc" title="已在 README 原文中逐字核对">README 依据 ✓</span><span class="q"><b>原文</b> store API keys in your global/user config or environment variables — never commit keys to git（逐字核对通过）</span></li><li>文档链接可能重定向错误，需手动调整路径 <span class="basis doc" title="已在 README 原文中逐字核对">README 依据 ✓</span><span class="q"><b>原文</b> If a link on stitch.withgoogle.com/docs redirects incorrectly, open the target path under the same host（逐字核对通过）</span></li><li>项目存在22条未关闭的Issue，问题解决不够及时 <span class="basis doc" title="来自 GitHub API 实测的硬指标">实测指标</span><span class="q"><b>实测值</b> 实测指标　（不在 README 中，来自 GitHub API）</span></li><li>仅支持Google Stitch平台，与其他设计工具集成有限 <span class="basis">通用判断</span></li></ol>
+  </div>
+</div>
+<div class="pcard">
+  <div class="ph">
+    <div class="phl">
+      <a class="repo" href="https://github.com/hindsightai/hindsight" target="_blank" rel="noopener">hindsightai/hindsight</a>
+      <div class="cnname">智能记忆系统</div>
+    </div>
+    <span class="badges"><span class="bdg amber">本月上榜 1 次</span><span class="bdg amber">双榜命中</span><span class="bdg red">星榜 No.4</span><span class="bdg blue">飙升榜 No.10</span><span class="bdg grey">Python</span></span>
+  </div>
+  <div class="nums">
+    <div><span class="k">总 star</span><span class="v">72,560</span></div>
+    <div><span class="k">本周新增</span><span class="v r">+7,709</span></div>
+    <div><span class="k">周增速</span><span class="v r">10.6%</span></div>
+    <div><span class="k">fork / star</span><span class="v">12.5%</span></div>
+    <div><span class="k">许可证</span><span class="v">MIT</span></div>
+    <div><span class="k">最近提交</span><span class="v">今天</span></div>
+    <div><span class="k">Issue 关闭率</span><span class="v">90.7%</span></div>
+    <div><span class="k">未关闭 Issue</span><span class="v">241</span></div>
+  </div>
+  <div class="fields">
+    <div class="f"><span class="lab">它是什么</span><span class="val">Hindsight 是一个代理记忆系统，用于创建随时间学习的智能代理。</span></div>
+    <div class="f"><span class="lab">有什么用</span><span class="val">解决了传统记忆系统仅关注对话历史的问题，使代理能够真正学习而非简单记忆，提升长期任务性能。</span></div>
+  </div>
+  <div class="you lo">
+    <b>对你的意义 · 无关</b>
+    Hindsight 是一个 AI 代理记忆系统，专注于让代理随时间学习，而不仅仅是记住对话历史。与您的工业软件实施工作（三维可视化、点云处理、电力设计等）没有直接关联，除非您需要将 AI 记忆系统集成到工业软件中。
+  </div>
+  <div class="rate">
+    <span class="stars">★★★★★<span class="off"></span></span>
+    <span class="txt">加分项：项目成熟度高，被大型企业采用；扣分项：部分高级功能需要额外配置。</span>
+  </div>
+  <div class="cons">
+    <div class="t">缺点与坑</div>
+    <ol><li>需要配置 LLM 提供商和 API 密钥，增加了部署复杂性 <span class="basis doc" title="已在 README 原文中逐字核对">README 依据 ✓</span><span class="q"><b>原文</b> export OPENAI_API_KEY=sk-xxx（逐字核对通过）</span></li><li>非企业部署可能无法获得完整功能 <span class="basis doc" title="已在 README 原文中逐字核对">README 依据 ✓</span><span class="q"><b>原文</b> Oracle AI Database is also supported for enterprise deployments with full feature parity.（逐字核对通过）</span></li><li>性能和成本可能因使用的模型而异 <span class="basis doc" title="已在 README 原文中逐字核对">README 依据 ✓</span><span class="q"><b>原文</b> Live, continuously updated results — including per-model accuracy, latency and cost — are published at benchmarks.hindsight.ai.（逐字核对通过）</span></li><li>需要配置数据库密码和多个端口 <span class="basis doc" title="已在 README 原文中逐字核对">README 依据 ✓</span><span class="q"><b>原文</b> export HINDSIGHT_DB_PASSWORD=choose-a-password（逐字核对通过）</span></li><li>可能需要专业知识才能正确配置和使用 <span class="basis">通用判断</span></li></ol>
+  </div>
+</div>
+<div class="pcard">
+  <div class="ph">
+    <div class="phl">
+      <a class="repo" href="https://github.com/sickn33/agentic-awesome-skills" target="_blank" rel="noopener">sickn33/agentic-awesome-skills</a>
+      <div class="cnname">AI代理技能库</div>
+    </div>
+    <span class="badges"><span class="bdg amber">本月上榜 1 次</span><span class="bdg red">星榜 No.10</span><span class="bdg grey">Python</span></span>
+  </div>
+  <div class="nums">
+    <div><span class="k">总 star</span><span class="v">55,443</span></div>
+    <div><span class="k">本周新增</span><span class="v r">+2,930</span></div>
+    <div><span class="k">周增速</span><span class="v r">5.3%</span></div>
+    <div><span class="k">fork / star</span><span class="v">14.3%</span></div>
+    <div><span class="k">许可证</span><span class="v">MIT</span></div>
+    <div><span class="k">最近提交</span><span class="v">今天</span></div>
+    <div><span class="k">Issue 关闭率</span><span class="v">99.5%</span></div>
+    <div><span class="k">未关闭 Issue</span><span class="v">11</span></div>
+  </div>
+  <div class="fields">
+    <div class="f"><span class="lab">它是什么</span><span class="val">它是一个包含4,000多个可重用AI代理技能的库，用于提升AI编程助手的能力。</span></div>
+    <div class="f"><span class="lab">有什么用</span><span class="val">解决了AI代理缺乏专业化技能的问题，通过提供可重复使用的技能模块，使AI代理能处理从代码审查到数据库迁移等各种复杂任务。</span></div>
+  </div>
+  <div class="you mid">
+    <b>对你的意义 · 低相关</b>
+    这个项目主要为AI编程助手提供技能库，与您当前的工业软件实施工作领域相关性较低。不过，如果您需要在工作中使用AI编程助手进行代码开发或自动化脚本编写，其中的某些技能可能对提高工作效率有所帮助。
+  </div>
+  <div class="rate">
+    <span class="stars">★★★★★<span class="off"></span></span>
+    <span class="txt">加分项：高star数、活跃社区、良好的Issue处理；扣分项：与工业软件实施领域相关性不高。</span>
+  </div>
+  <div class="cons">
+    <div class="t">缺点与坑</div>
+    <ol><li>依赖特定AI平台，需要与Claude Code、Codex、Cursor等工具配合使用 <span class="basis warn" title="声称来自 README，但未能在原文中逐字定位，请自行判断">依据待核</span><span class="q"><b>声称依据</b> reusable AI agent skills for Claude Code, Codex, Cursor and Gemini CLI（未能在 README 原文中定位）</span></li><li>用户需要学习如何选择和使用合适的技能 <span class="basis doc" title="已在 README 原文中逐字核对">README 依据 ✓</span><span class="q"><b>原文</b> Find and compare skills without leaving your chat（逐字核对通过）</span></li><li>技能库需要定期更新以保持与AI平台的兼容性 <span class="basis part" title="不是逐字引用，但关键表述在 README 中都能找到">原文有支撑</span><span class="q"><b>相关原文</b> Install AAS Core for Codex and ChatGPT（跨段概括，非逐字引用）</span></li><li>某些功能需要联网才能访问完整目录 <span class="basis doc" title="已在 README 原文中逐字核对">README 依据 ✓</span><span class="q"><b>原文</b> Connect a remote MCP client in Cursor, VS Code, Claude Code or Codex for read-only access to the full catalog（逐字核对通过）</span></li><li>技能数量多但质量参差不齐，缺乏明确的质量控制机制 <span class="basis">通用判断</span></li></ol>
+  </div>
+</div>
+<div class="pcard">
+  <div class="ph">
+    <div class="phl">
+      <a class="repo" href="https://github.com/google/GNM" target="_blank" rel="noopener">google/GNM</a>
+      <div class="cnname">GNM人体建模系统</div>
+    </div>
+    <span class="badges"><span class="bdg amber">本月上榜 1 次</span><span class="bdg amber">双榜命中</span><span class="bdg red">星榜 No.4</span><span class="bdg blue">飙升榜 No.1</span><span class="bdg grey">Python</span></span>
+  </div>
+  <div class="nums">
+    <div><span class="k">总 star</span><span class="v">10,581</span></div>
+    <div><span class="k">本周新增</span><span class="v r">+6,797</span></div>
+    <div><span class="k">周增速</span><span class="v r">64.2%</span></div>
+    <div><span class="k">fork / star</span><span class="v">9.3%</span></div>
+    <div><span class="k">许可证</span><span class="v">Apache-2.0</span></div>
+    <div><span class="k">最近提交</span><span class="v">6 天前</span></div>
+    <div><span class="k">Issue 关闭率</span><span class="v">35.1%</span></div>
+    <div><span class="k">未关闭 Issue</span><span class="v">79</span></div>
+  </div>
+  <div class="fields">
+    <div class="f"><span class="lab">它是什么</span><span class="val">参数化人体模型和感知堆栈的开源生态系统，包括3D人体形状模型和单目推理拟合套件。</span></div>
+    <div class="f"><span class="lab">有什么用</span><span class="val">提供高精度3D人体模型，解决了计算机视觉和图形学中人体几何表示问题，支持多框架后端。</span></div>
+  </div>
+  <div class="you mid">
+    <b>对你的意义 · 低相关</b>
+    项目专注于人体建模和动画，与读者的三维平台实施（矿山/地质可视化）、电力设计、测绘和IoT传感器数据对接工作领域相关性较低。除非读者需要处理人体相关的3D模型，否则此项目应用价值有限。
+  </div>
+  <div class="rate">
+    <span class="stars">★★★★<span class="off">★</span></span>
+    <span class="txt">加分项为活跃开发、完整文档和CI系统；扣分项为Issue关闭率低和创建时间较短。</span>
+  </div>
+  <div class="cons">
+    <div class="t">缺点与坑</div>
+    <ol><li>需要Python 3.12+环境 <span class="basis doc" title="已在 README 原文中逐字核对">README 依据 ✓</span><span class="q"><b>原文</b> GNM requires **Python 3.12+**（逐字核对通过）</span></li><li>需要LLVM和ffmpeg运行时依赖 <span class="basis doc" title="已在 README 原文中逐字核对">README 依据 ✓</span><span class="q"><b>原文</b> Runtime Prerequisites (LLVM and `ffmpeg`)（逐字核对通过）</span></li><li>GNM Body仍处于预览阶段 <span class="basis doc" title="已在 README 原文中逐字核对">README 依据 ✓</span><span class="q"><b>原文</b> a preview of the human body model（逐字核对通过）</span></li><li>Issue关闭率仅为35.1% <span class="basis doc" title="来自 GitHub API 实测的硬指标">实测指标</span><span class="q"><b>实测值</b> 实测指标　（不在 README 中，来自 GitHub API）</span></li><li>项目创建时间较短，稳定性待验证 <span class="basis warn" title="声称来自 README，但未能在原文中逐字定位，请自行判断">依据待核</span><span class="q"><b>声称依据</b> 创建于2026-03-23（未能在 README 原文中定位）</span></li></ol>
+  </div>
+</div>
+<div class="pcard">
+  <div class="ph">
+    <div class="phl">
+      <a class="repo" href="https://github.com/openhackai/OpenHack" target="_blank" rel="noopener">openhackai/OpenHack</a>
+      <div class="cnname">AI安全扫描器</div>
+    </div>
+    <span class="badges"><span class="bdg amber">本月上榜 1 次</span><span class="bdg amber">双榜命中</span><span class="bdg red">星榜 No.6</span><span class="bdg blue">飙升榜 No.2</span><span class="bdg grey">TypeScript</span></span>
+  </div>
+  <div class="nums">
+    <div><span class="k">总 star</span><span class="v">6,216</span></div>
+    <div><span class="k">本周新增</span><span class="v r">+3,707</span></div>
+    <div><span class="k">周增速</span><span class="v r">59.6%</span></div>
+    <div><span class="k">fork / star</span><span class="v">15.1%</span></div>
+    <div><span class="k">许可证</span><span class="v">AGPL-3.0</span></div>
+    <div><span class="k">最近提交</span><span class="v">今天</span></div>
+    <div><span class="k">Issue 关闭率</span><span class="v">20.0%</span></div>
+    <div><span class="k">未关闭 Issue</span><span class="v">98</span></div>
+  </div>
+  <div class="fields">
+    <div class="f"><span class="lab">它是什么</span><span class="val">本地AI安全扫描工具，可扫描源代码或运行中的应用程序，发现安全漏洞并提供修复建议。</span></div>
+    <div class="f"><span class="lab">有什么用</span><span class="val">自动化安全测试流程，减少人工渗透测试工作量，快速发现代码和应用中的安全漏洞，提供修复建议和概念验证。</span></div>
+  </div>
+  <div class="you mid">
+    <b>对你的意义 · 低相关</b>
+    作为工业软件实施工程师，此工具与您的工作领域关联度较低。它主要专注于安全漏洞扫描，而非三维可视化、点云处理、数据对接等您日常关注的领域。不过，如果您需要评估工业软件的安全性，它可能有一定参考价值。
+  </div>
+  <div class="rate">
+    <span class="stars">★★★★<span class="off">★</span></span>
+    <span class="txt">加分项：安装简单，支持多种AI提供商，有详细文档；扣分项：Issue关闭率低，Windows支持不完整。</span>
+  </div>
+  <div class="cons">
+    <div class="t">缺点与坑</div>
+    <ol><li>Windows支持不完整，需要通过WSL 2运行 <span class="basis doc" title="已在 README 原文中逐字核对">README 依据 ✓</span><span class="q"><b>原文</b> Native Windows downloads are deferred until publisher signing is ready.（逐字核对通过）</span></li><li>Issue关闭率低，未关闭的Issue较多 <span class="basis doc" title="来自 GitHub API 实测的硬指标">实测指标</span><span class="q"><b>实测值</b> 实测指标　（不在 README 中，来自 GitHub API）</span></li><li>仅支持Linux的glibc，不支持Alpine/musl <span class="basis doc" title="已在 README 原文中逐字核对">README 依据 ✓</span><span class="q"><b>原文</b> Linux builds need glibc; Alpine/musl is not supported.（逐字核对通过）</span></li><li>渗透测试需要Docker，增加了部署复杂度 <span class="basis doc" title="已在 README 原文中逐字核对">README 依据 ✓</span><span class="q"><b>原文</b> Docker for pentests only（逐字核对通过）</span></li><li>Codex和Claude Code订阅不支持渗透测试功能 <span class="basis doc" title="已在 README 原文中逐字核对">README 依据 ✓</span><span class="q"><b>原文</b> Codex subscription（逐字核对通过）</span></li></ol>
+  </div>
+</div>
+<div class="pcard">
+  <div class="ph">
+    <div class="phl">
+      <a class="repo" href="https://github.com/kalil0321/reverse-api-engineer" target="_blank" rel="noopener">kalil0321/reverse-api-engineer</a>
+      <div class="cnname">API 反向工程器</div>
+    </div>
+    <span class="badges"><span class="bdg amber">本月上榜 1 次</span><span class="bdg amber">双榜命中</span><span class="bdg red">星榜 No.3</span><span class="bdg blue">飙升榜 No.4</span><span class="bdg grey">Python</span></span>
+  </div>
+  <div class="nums">
+    <div><span class="k">总 star</span><span class="v">13,892</span></div>
+    <div><span class="k">本周新增</span><span class="v r">+7,331</span></div>
+    <div><span class="k">周增速</span><span class="v r">52.8%</span></div>
+    <div><span class="k">fork / star</span><span class="v">9.2%</span></div>
+    <div><span class="k">许可证</span><span class="v">MIT</span></div>
+    <div><span class="k">最近提交</span><span class="v">今天</span></div>
+    <div><span class="k">Issue 关闭率</span><span class="v">96.9%</span></div>
+    <div><span class="k">未关闭 Issue</span><span class="v">8</span></div>
+  </div>
+  <div class="fields">
+    <div class="f"><span class="lab">它是什么</span><span class="val">一个将无 API 网站自动转换为类型化 API 客户端工具，支持多种 AI 代理</span></div>
+    <div class="f"><span class="lab">有什么用</span><span class="val">解决了手动构建 API 客户端的繁琐工作，自动化网页交互逻辑，提升开发效率</span></div>
+  </div>
+  <div class="you mid">
+    <b>对你的意义 · 低相关</b>
+    对于工业软件实施工程师，此工具可用于对接没有提供 API 的工业数据源或旧系统界面，将网页数据转换为结构化 API。但主要适用于前端和 Web 领域，与三维平台、电力设计、测绘 GIS 等工业领域关联度较低。
+  </div>
+  <div class="rate">
+    <span class="stars">★★★★<span class="off">★</span></span>
+    <span class="txt">加分：高 star 数和活跃社区；扣分：项目创建时间短，长期稳定性待验证</span>
+  </div>
+  <div class="cons">
+    <div class="t">缺点与坑</div>
+    <ol><li>项目创建时间短，长期稳定性待验证 <span class="basis doc" title="来自 GitHub API 实测的硬指标">实测指标</span><span class="q"><b>实测值</b> 实测指标　（不在 README 中，来自 GitHub API）</span></li><li>依赖外部 AI 代理服务，可能存在隐私和数据安全问题 <span class="basis">通用判断</span></li><li>会保存用户会话记录，需要手动清理 <span class="basis doc" title="已在 README 原文中逐字核对">README 依据 ✓</span><span class="q"><b>原文</b> Use purge to remove saved recordings and conversations.（逐字核对通过）</span></li><li>默认隐藏模型中的识别凭据 <span class="basis doc" title="已在 README 原文中逐字核对">README 依据 ✓</span><span class="q"><b>原文</b> rae hides recognized credentials from the model by default.（逐字核对通过）</span></li><li>需要用户已安装支持的 AI 代理工具 <span class="basis doc" title="已在 README 原文中逐字核对">README 依据 ✓</span><span class="q"><b>原文</b> Runs on your machine, with the agents you already use（逐字核对通过）</span></li></ol>
+  </div>
+</div>
+<div class="pcard">
+  <div class="ph">
+    <div class="phl">
+      <a class="repo" href="https://github.com/jesdga95/basalt" target="_blank" rel="noopener">jesdga95/basalt</a>
+      <div class="cnname">黑岩推理引擎</div>
+    </div>
+    <span class="badges"><span class="bdg amber">本月上榜 1 次</span><span class="bdg blue">飙升榜 No.1</span><span class="bdg grey">C++</span></span>
+  </div>
+  <div class="nums">
+    <div><span class="k">总 star</span><span class="v">6,789</span></div>
+    <div><span class="k">本周新增</span><span class="v r">+3,397</span></div>
+    <div><span class="k">周增速</span><span class="v r">50.0%</span></div>
+    <div><span class="k">fork / star</span><span class="v">16.9%</span></div>
+    <div><span class="k">许可证</span><span class="v">MIT</span></div>
+    <div><span class="k">最近提交</span><span class="v">今天</span></div>
+    <div><span class="k">Issue 关闭率</span><span class="v">67.1%</span></div>
+    <div><span class="k">未关闭 Issue</span><span class="v">510</span></div>
+  </div>
+  <div class="fields">
+    <div class="f"><span class="lab">它是什么</span><span class="val">针对NVIDIA Blackwell GPU优化的本地大语言模型推理引擎，支持多种开源模型。</span></div>
+    <div class="f"><span class="lab">有什么用</span><span class="val">提供高性能本地大模型推理能力，降低API调用成本，保护数据隐私，支持离线部署。</span></div>
+  </div>
+  <div class="you lo">
+    <b>对你的意义 · 无关</b>
+    该项目专注于大语言模型本地推理，与读者的三维平台实施、电力设计软件技术支持、GIS测绘等工作领域无直接关联。虽然项目支持Windows系统，但其主要应用场景为AI模型推理，而非工业数据处理或可视化，对当前工作无实质帮助。
+  </div>
+  <div class="rate">
+    <span class="stars">★★★★<span class="off">★</span></span>
+    <span class="txt">加分：项目活跃度高，star增长快；扣分：创建时间短，Issue数量多且关闭率一般。</span>
+  </div>
+  <div class="cons">
+    <div class="t">缺点与坑</div>
+    <ol><li>仅支持NVIDIA Blackwell GPU(sm_120)，硬件要求高 <span class="basis doc" title="已在 README 原文中逐字核对">README 依据 ✓</span><span class="q"><b>原文</b> It runs on an NVIDIA Blackwell GPU (sm_120) on Linux and Windows x64（逐字核对通过）</span></li><li>不兼容Ubuntu 22.04系统，需要glibc 2.38及以上版本 <span class="basis doc" title="已在 README 原文中逐字核对">README 依据 ✓</span><span class="q"><b>原文</b> they do not run on Ubuntu 22.04 (glibc 2.35)（逐字核对通过）</span></li><li>构建需要特定工具链，Linux需GCC 13+和CMake 3.30+ <span class="basis doc" title="已在 README 原文中逐字核对">README 依据 ✓</span><span class="q"><b>原文</b> CMake 3.30+ with Ninja and GCC 13+ on Linux, or Visual Studio 2022+ with its C++ workload on Windows（逐字核对通过）</span></li><li>需要足够系统RAM存放不适应VRAM的模型部分 <span class="basis doc" title="已在 README 原文中逐字核对">README 依据 ✓</span><span class="q"><b>原文</b> with what does not fit in VRAM (the experts of a mixture-of-experts model) in system RAM（逐字核对通过）</span></li><li>仅支持Windows on Arm的N1X集成Blackwell GPU <span class="basis doc" title="已在 README 原文中逐字核对">README 依据 ✓</span><span class="q"><b>原文</b> Windows on Arm with the N1X&#x27;s integrated Blackwell GPU (12.1) and CUDA 13.4+（逐字核对通过）</span></li></ol>
+  </div>
+</div>
+<div class="pcard">
+  <div class="ph">
+    <div class="phl">
+      <a class="repo" href="https://github.com/twobirdsfly/Hentai-Park" target="_blank" rel="noopener">twobirdsfly/Hentai-Park</a>
+      <div class="cnname">成人内容聚合器</div>
+    </div>
+    <span class="badges"><span class="bdg amber">本月上榜 1 次</span><span class="bdg amber">双榜命中</span><span class="bdg red">星榜 No.3</span><span class="bdg blue">飙升榜 No.2</span><span class="bdg grey">TypeScript</span></span>
+  </div>
+  <div class="nums">
+    <div><span class="k">总 star</span><span class="v">21,087</span></div>
+    <div><span class="k">本周新增</span><span class="v r">+10,070</span></div>
+    <div><span class="k">周增速</span><span class="v r">47.8%</span></div>
+    <div><span class="k">fork / star</span><span class="v">10.1%</span></div>
+    <div><span class="k">许可证</span><span class="v">AGPL-3.0</span></div>
+    <div><span class="k">最近提交</span><span class="v">今天</span></div>
+    <div><span class="k">Issue 关闭率</span><span class="v">85.9%</span></div>
+    <div><span class="k">未关闭 Issue</span><span class="v">33</span></div>
+  </div>
+  <div class="fields">
+    <div class="f"><span class="lab">它是什么</span><span class="val">跨平台成人内容聚合客户端，支持图片、视频、小说等多种内容的聚合搜索、阅读与下载。</span></div>
+    <div class="f"><span class="lab">有什么用</span><span class="val">一站式获取分散在多个成人内容平台的作品，无需频繁切换应用，简化了内容发现与管理流程。</span></div>
+  </div>
+  <div class="you mid">
+    <b>对你的意义 · 低相关</b>
+    与读者的工业软件实施、三维可视化、电力设计、测绘GIS和IoT传感器数据对接等专业背景完全无关。项目专注于成人内容聚合，与工业软件、数据分析和自动化脚本开发领域无交集。
+  </div>
+  <div class="rate">
+    <span class="stars">★★★★<span class="off">★</span></span>
+    <span class="txt">加分：活跃开发，高star，良好issue关闭率；扣分：仅Android版日常使用推荐，其他平台仍处原型阶段。</span>
+  </div>
+  <div class="cons">
+    <div class="t">缺点与坑</div>
+    <ol><li>目前唯一推荐日常使用的是Android手机版 <span class="basis part" title="不是逐字引用，但关键表述在 README 中都能找到">原文有支撑</span><span class="q"><b>相关原文</b> 目前唯一推荐日常使用的是Android手机版（跨段概括，非逐字引用）</span></li><li>Android平板和其他各端都还处于原型验证阶段 <span class="basis part" title="不是逐字引用，但关键表述在 README 中都能找到">原文有支撑</span><span class="q"><b>相关原文</b> Android平板和其他各端都还处于原型验证阶段（跨段概括，非逐字引用）</span></li><li>macOS原生客户端仍在开发，当前发布页暂无macOS安装包 <span class="basis part" title="不是逐字引用，但关键表述在 README 中都能找到">原文有支撑</span><span class="q"><b>相关原文</b> macOS原生客户端仍在开发，当前发布页暂无macOS安装包（跨段概括，非逐字引用）</span></li><li>Linux发布页暂未提供安装包，仅支持Ubuntu 26.04 x86_64本地构建 <span class="basis part" title="不是逐字引用，但关键表述在 README 中都能找到">原文有支撑</span><span class="q"><b>相关原文</b> Linux可在Ubuntu 26.04 x86_64上本地构建和安装原生预览版，发布页暂未提供安装包（跨段概括，非逐字引用）</span></li><li>各端之间没有自动同步功能 <span class="basis doc" title="已在 README 原文中逐字核对">README 依据 ✓</span><span class="q"><b>原文</b> 各端之间没有自动同步（逐字核对通过）</span></li></ol>
+  </div>
+</div>
+  </section>
+  <footer>
+    <div class="l"><b>生成方式</b><span>fnOS NAS 定时任务 · 每月最后一周替代周报发出</span></div>
+    <div class="l"><b>数据来源</b><span>GitHub Trending 周榜 + GitHub API</span></div>
+    <p>月报只收录当月出现的项目，去重后按表现重排。AI 推荐指数为模型综合评估，不是真实用户评分；硬指标均为 GitHub API 实测值。</p>
+  </footer>
+</div></body></html>
